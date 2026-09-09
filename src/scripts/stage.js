@@ -25,6 +25,27 @@
     })();
   }
 
+  /* ---------- services: one line open at a time ---------- */
+  const svcSec = $('services');
+  if (svcSec) {
+    const rows = [...svcSec.querySelectorAll('.svc-row')];
+    const details = [...svcSec.querySelectorAll('.svc-panel .svc-detail')];
+    const set = (i) => {
+      rows.forEach((r, k) => {
+        const on = k === i;
+        r.classList.toggle('is-active', on);
+        r.querySelector('button').setAttribute('aria-expanded', String(on));
+      });
+      details.forEach((d, k) => d.classList.toggle('is-active', k === i));
+    };
+    rows.forEach((r, i) => {
+      const b = r.querySelector('button');
+      if (fine) r.addEventListener('pointerenter', () => set(i));
+      b.addEventListener('focus', () => set(i));
+      b.addEventListener('click', () => set(i));
+    });
+  }
+
   /* ---------- star field + mirrored brand star ---------- */
   const canvas = $('sky');
   if (!canvas) return;

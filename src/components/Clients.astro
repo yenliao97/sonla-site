@@ -1,0 +1,14 @@
+---
+// Renders nothing until `clients` in i18n/ui.ts has names.
+import { clients, t, type Locale } from '../i18n/ui';
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const tr = t(locale);
+---
+{clients.length > 0 && (
+  <section class="clients" aria-label={tr('sec.clients')}>
+    <div class="shell inner">
+      <p class="sec-head"><span>{tr('sec.clients')}</span></p>
+      <ul class="c-row">{clients.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </section>
+)}

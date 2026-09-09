@@ -1,0 +1,33 @@
+---
+import { credentials, t, type Locale } from '../i18n/ui';
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const tr = t(locale);
+const creds = credentials[locale];
+const when = (w: string) => (w === 'now' ? tr('founder.now') : w === 'past' ? tr('founder.past') : w);
+---
+<section class="founder" id="about">
+  <div class="tex dark" aria-hidden="true"></div>
+  <div class="shell f-grid">
+    <div class="f-frame" aria-hidden="true">
+      <img src="/brand/monogram-gold.png" alt="" width="260" height="230" />
+    </div>
+    <div class="f-copy">
+      <p class="sec-head"><span>{tr('sec.about')}</span></p>
+      <h2>{tr('founder.name')}</h2>
+      <p class="f-role">{tr('founder.role')}</p>
+      <p class="f-p">{tr('founder.p1')}</p>
+      <p class="f-p">{tr('founder.p2')}</p>
+      <ul class="creds">
+        {creds.map((c) => (
+          <li>
+            <span class="when">{when(c.when)}</span>
+            <div>
+              <p class="what">{c.what}</p>
+              <p class="detail">{c.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

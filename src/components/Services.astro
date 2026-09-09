@@ -1,0 +1,39 @@
+---
+// Six services as large type. Hover or focus a line (tap on touch) and the
+// panel on the right shows what it covers; on narrow screens the detail opens
+// under the line instead. The first line is active at rest so the section is
+// never empty. Interaction lives in scripts/stage.js.
+import { serviceDetails, t, type Locale } from '../i18n/ui';
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const tr = t(locale);
+const list = serviceDetails[locale];
+---
+<section class="services" id="services">
+  <div class="tex" aria-hidden="true"></div>
+  <div class="shell inner">
+    <p class="sec-head"><span>{tr('sec.services')}</span></p>
+    <p class="sec-lede">{tr('sec.services.lede')}</p>
+    <div class="svc-grid">
+      <ul class="svc-list">
+        {list.map((s, i) => (
+          <li class:list={['svc-row', { 'is-active': i === 0 }]}>
+            <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`svc-${i}`}>{s.name}</button>
+            <div class="svc-inline" id={`svc-${i}`}>
+              <p>{s.blurb}</p>
+              <ul>{s.items.map((it) => <li>{it}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="svc-panel" aria-hidden="true">
+        {list.map((s, i) => (
+          <div class:list={['svc-detail', { 'is-active': i === 0 }]}>
+            <h3>{s.name}</h3>
+            <p>{s.blurb}</p>
+            <ul>{s.items.map((it) => <li>{it}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

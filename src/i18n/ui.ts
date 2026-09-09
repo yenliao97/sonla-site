@@ -37,6 +37,21 @@ export const ui = {
     'closer.studio': 'Studio',
     'closer.studio.value': 'Vancouver, British Columbia',
     'closer.social': 'Social',
+    'sec.services': 'What we do',
+    'sec.services.lede': 'Six disciplines, one team. Pick a line to see what it covers.',
+    'sec.work': 'Selected work',
+    'sec.work.lede': 'Three case studies are being prepared. Until they are up, ask and we will walk you through them.',
+    'sec.work.soon': 'In preparation',
+    'sec.clients': 'Trusted by',
+    'sec.about': 'Founder',
+    'founder.name': 'Yen Liao',
+    'founder.role': 'Founder & lead strategist',
+    'founder.p1':
+      'Sonla was founded by Yen Liao, a digital marketing and brand strategist with a background in sociology. Yen pairs rigorous social-science research training with marketing and commercial judgement, and has planned brands across industries.',
+    'founder.p2':
+      'The philosophy is simple: understand what the client actually needs and what the market will actually reward. Small business or large brand, every plan is tailored, and every dollar is expected to show up in a result.',
+    'founder.now': 'Current',
+    'founder.past': 'Previously',
     'foot.copy': '© 2026 Sonla Marketing Ltd.',
   },
   zh: {
@@ -68,6 +83,21 @@ export const ui = {
     'closer.studio': '據點',
     'closer.studio.value': '加拿大 卑詩省 溫哥華',
     'closer.social': '社群',
+    'sec.services': '我們做什麼',
+    'sec.services.lede': '六個專業，一個團隊。點一行看它包含什麼。',
+    'sec.work': '精選作品',
+    'sec.work.lede': '三個案例正在整理中。上線之前，直接問我們，我們帶你看。',
+    'sec.work.soon': '準備中',
+    'sec.clients': '合作對象',
+    'sec.about': '創辦人',
+    'founder.name': 'Yen Liao 廖彥',
+    'founder.role': '創辦人・首席策略',
+    'founder.p1':
+      'Sonla Marketing 的創辦人 Yen Liao 是一名具有社會學背景的數位行銷與品牌策略專家。社會科學扎實的研究訓練，配合行銷學養成的策劃能力和市場商業的敏感度，讓 Yen 在品牌規劃與策略上累積了跨產業的經驗。',
+    'founder.p2':
+      'Yen 的行銷理念很簡單：先理解客戶真正需要什麼、市場真正會回報什麼。無論是中小企業還是大型品牌，每一份計畫都量身訂做，每一分投入都要看得到成效。',
+    'founder.now': '現任',
+    'founder.past': '曾任',
     'foot.copy': '© 2026 Sonla Marketing Ltd.',
   },
 } as const;
@@ -79,9 +109,82 @@ export function t(locale: Locale) {
 }
 
 // The six services, in the order they appear everywhere on the site.
+// blurb: one sentence on what it is for. items: what the client actually receives.
+export type Service = { name: string; blurb: string; items: string[] };
+export const serviceDetails: Record<Locale, Service[]> = {
+  en: [
+    { name: 'Brand Strategy', blurb: 'Positioning, audience and message, decided before a single asset is made.',
+      items: ['Positioning and audience research', 'Messaging and tone of voice', 'Brand guidelines'] },
+    { name: 'Integrated Marketing', blurb: 'One plan across paid, owned and earned channels, so every channel pulls the same way.',
+      items: ['Campaign planning', 'Paid media on Google and Meta', 'Reporting against the numbers we agreed'] },
+    { name: 'Website Development', blurb: 'Fast, bilingual sites you can edit yourself, built to be found.',
+      items: ['Design and build', 'English and Traditional Chinese', 'SEO and analytics set-up'] },
+    { name: 'Video Production', blurb: 'From script to final cut, for ads, social and the long form.',
+      items: ['Concept and script', 'Shooting and editing', 'Cut-downs for every platform'] },
+    { name: 'Graphic Design', blurb: 'Identity, print and digital, held to the brand book.',
+      items: ['Logo and identity', 'Print and packaging', 'Social and ad creative'] },
+    { name: 'Social Media', blurb: 'Calendar, content and community, run week after week.',
+      items: ['Content calendar', 'Copy, design and short video', 'Community and inbox'] },
+  ],
+  zh: [
+    { name: '品牌策略', blurb: '在做出任何一件素材之前，先把定位、受眾與訊息定下來。',
+      items: ['定位與受眾研究', '訊息架構與品牌語氣', '品牌規範手冊'] },
+    { name: '整合行銷', blurb: '付費、自有、口碑三種管道一份計畫，讓每個管道往同一個方向出力。',
+      items: ['活動企劃', 'Google 與 Meta 廣告投放', '對照約定數字的成效報告'] },
+    { name: '網站開發', blurb: '快、雙語、你自己改得動，而且做給搜尋引擎找得到。',
+      items: ['設計與建置', '英文與繁體中文', 'SEO 與分析工具設定'] },
+    { name: '影像製作', blurb: '從腳本到成片，廣告、社群與長片都做。',
+      items: ['概念與腳本', '拍攝與剪輯', '各平台版本剪輯'] },
+    { name: '平面設計', blurb: '識別、印刷與數位，全部照品牌手冊走。',
+      items: ['Logo 與識別系統', '印刷與包裝', '社群與廣告素材'] },
+    { name: '社群經營', blurb: '排程、內容與社群互動，一週一週穩定經營。',
+      items: ['內容排程', '文案、設計與短影音', '社群互動與私訊'] },
+  ],
+};
 export const services: Record<Locale, string[]> = {
-  en: ['Brand Strategy', 'Integrated Marketing', 'Website Development', 'Video Production', 'Graphic Design', 'Social Media'],
-  zh: ['品牌策略', '整合行銷', '網站開發', '影像製作', '平面設計', '社群經營'],
+  en: serviceDetails.en.map((s) => s.name),
+  zh: serviceDetails.zh.map((s) => s.name),
+};
+
+// Selected work. Empty until Yen supplies case studies; the cards below are
+// honest placeholders that say so on the page.
+export type Work = { title: string; tag: string; href?: string };
+export const work: Record<Locale, Work[]> = {
+  en: [
+    { title: 'Case study one', tag: 'Brand & web' },
+    { title: 'Case study two', tag: 'Integrated marketing' },
+    { title: 'Case study three', tag: 'Social & video' },
+  ],
+  zh: [
+    { title: '案例一', tag: '品牌與網站' },
+    { title: '案例二', tag: '整合行銷' },
+    { title: '案例三', tag: '社群與影像' },
+  ],
+};
+
+// Client names. The section renders only when this has entries.
+export const clients: string[] = [];
+
+// Founder credentials. Tense matters: the `when` label is what the site shows.
+// AMA = 2023. Mensa = current. EntrepreneurGiveBack = past (no longer running).
+export type Credential = { when: string; what: string; detail: string };
+export const credentials: Record<Locale, Credential[]> = {
+  en: [
+    { when: '2023', what: 'American Marketing Association case competition',
+      detail: 'Second place worldwide for an integrated marketing plan for The Wall Street Journal, ahead of Ivy League teams.' },
+    { when: 'now', what: 'Mensa International',
+      detail: 'Communication Officer, leading communications for national groups in more than 90 countries.' },
+    { when: 'past', what: 'EntrepreneurGiveBack Movement',
+      detail: 'Led the movement for a nonprofit, with measurable results and lasting social impact.' },
+  ],
+  zh: [
+    { when: '2023', what: '全美行銷協會（AMA）年度行銷企劃競賽',
+      detail: '為《華爾街日報》規劃完整 IMC 計畫，擊敗常春藤等頂尖大學，獲全球第二名。' },
+    { when: 'now', what: 'Mensa International',
+      detail: '擔任 Communication Officer，領導超過 90 個國家在地組織的國際溝通。' },
+    { when: 'past', what: 'EntrepreneurGiveBack Movement',
+      detail: '為非營利組織主導這項運動，取得顯著成果並留下正面的社會影響。' },
+  ],
 };
 
 // The four numbers every engagement is measured on. Funnel order.
