@@ -90,7 +90,7 @@ export const ui = {
     'sec.work.soon': '準備中',
     'sec.clients': '合作對象',
     'sec.about': '創辦人',
-    'founder.name': 'Yen Liao 廖彥',
+    'founder.name': 'Yen Liao', // TODO Yen: 中文名要放的話填在這裡
     'founder.role': '創辦人・首席策略',
     'founder.p1':
       'Sonla Marketing 的創辦人 Yen Liao 是一名具有社會學背景的數位行銷與品牌策略專家。社會科學扎實的研究訓練，配合行銷學養成的策劃能力和市場商業的敏感度，讓 Yen 在品牌規劃與策略上累積了跨產業的經驗。',
