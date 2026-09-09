@@ -1,0 +1,49 @@
+---
+import '../styles/site.css';
+import { Font } from 'astro:assets';
+import { htmlLang, localePaths, t, type Locale } from '../i18n/ui';
+import Cursor from '../components/Cursor.astro';
+
+interface Props { title?: string; description?: string }
+
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const tr = t(locale);
+const { title = tr('meta.title'), description = tr('meta.description') } = Astro.props;
+const paths = localePaths(Astro.url.pathname);
+const abs = (p: string) => new URL(p, Astro.site).toString();
+---
+<!doctype html>
+<html lang={htmlLang[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#242D51" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={abs(Astro.url.pathname)} />
+    <link rel="alternate" hreflang="en" href={abs(paths.en)} />
+    <link rel="alternate" hreflang="zh-Hant" href={abs(paths.zh)} />
+    <link rel="alternate" hreflang="x-default" href={abs(paths.en)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={abs(Astro.url.pathname)} />
+    <Font cssVariable="--font-bodoni" preload />
+    <Font cssVariable="--font-jost" preload />
+    {locale === 'zh' && (
+      <>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600&display=swap" />
+      </>
+    )}
+  </head>
+  <body>
+    <Cursor />
+    <slot />
+    <script>
+      import '../scripts/stage.js';
+    </script>
+  </body>
+</html>

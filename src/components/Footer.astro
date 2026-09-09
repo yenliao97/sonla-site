@@ -1,0 +1,11 @@
+---
+import { t, type Locale } from '../i18n/ui';
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const tr = t(locale);
+---
+<footer class="foot">
+  <div class="shell inner">
+    <span>{tr('foot.copy')}</span>
+    <span class="brand">{tr('slogan.1')} {tr('slogan.2')}</span>
+  </div>
+</footer>

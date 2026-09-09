@@ -1,0 +1,16 @@
+---
+// The seam: pearl wipes up over navy as the visitor scrolls through.
+import { t, type Locale } from '../i18n/ui';
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const tr = t(locale);
+const lines = [tr('flip.1'), tr('flip.2'), tr('flip.3')];
+---
+<section class="flip" id="flip">
+  <div class="flip-layer base" aria-hidden="true">
+    <div class="flip-in"><p><span>{lines[0]}</span><span>{lines[1]}</span><span class="it">{lines[2]}</span></p></div>
+  </div>
+  <div class="flip-layer over" id="flipOver">
+    <div class="tex" aria-hidden="true"></div>
+    <div class="flip-in"><p><span>{lines[0]}</span><span>{lines[1]}</span><span class="it">{lines[2]}</span></p></div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+import { contact, t, type Locale } from '../i18n/ui';
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const tr = t(locale);
+---
+<section class="closer" id="contact">
+  <div class="tex" aria-hidden="true"></div>
+  <div class="shell inner">
+    <div>
+      <p class="big">{tr('closer.big')}</p>
+      <a class="btn" href={`mailto:${contact.email}`}>{tr('cta.start')}</a>
+    </div>
+    <div class="c-meta">
+      <span class="lbl">{tr('closer.email')}</span>
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      <span class="lbl">{tr('closer.studio')}</span>
+      <span>{tr('closer.studio.value')}</span>
+      <span class="lbl">{tr('closer.social')}</span>
+      <a href={contact.instagram} target="_blank" rel="noopener">{contact.instagramHandle}</a>
+    </div>
+  </div>
+</section>

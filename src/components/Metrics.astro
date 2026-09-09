@@ -1,0 +1,21 @@
+---
+import { metrics, t, type Locale } from '../i18n/ui';
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const tr = t(locale);
+const items = metrics[locale];
+---
+<section class="metrics" id="metrics">
+  <div class="tex" aria-hidden="true"></div>
+  <div class="cols" aria-hidden="true"></div>
+  <svg class="m-star" viewBox="-52 -52 104 104" aria-hidden="true">
+    <path d="M50,0L4.16,1.72L12.02,12.02L1.72,4.16L0,50L-1.72,4.16L-12.02,12.02L-4.16,1.72L-50,0L-4.16,-1.72L-12.02,-12.02L-1.72,-4.16L0,-50L1.72,-4.16L12.02,-12.02L4.16,-1.72Z" fill="none" stroke="currentColor" stroke-width=".55" vector-effect="non-scaling-stroke"></path>
+  </svg>
+  <div class="shell inner">
+    <p class="m-head"><span>{tr('metrics.head')}</span></p>
+    <div class="m-grid">
+      {items.map((m) => (
+        <div class="m"><h3>{m.h}</h3><p>{m.p}</p></div>
+      ))}
+    </div>
+  </div>
+</section>

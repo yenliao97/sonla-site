@@ -1,0 +1,11 @@
+---
+import { services, type Locale } from '../i18n/ui';
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const svc = services[locale];
+---
+<div class="band" id="services">
+  <div class="track" id="track" aria-label="Services">
+    <ul>{svc.map((s) => <li><span>{s}</span></li>)}</ul>
+    <ul aria-hidden="true">{svc.map((s) => <li><span>{s}</span></li>)}</ul>
+  </div>
+</div>
