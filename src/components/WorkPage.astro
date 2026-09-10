@@ -1,0 +1,40 @@
+---
+import Nav from './Nav.astro';
+import Work from './Work.astro';
+import { t, type Locale } from '../i18n/ui';
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const tr = t(locale);
+---
+<div class="stage stage--page">
+  <div class="tex dark" aria-hidden="true"></div>
+  <img class="f-bg f-bg--right" src="/brand/logo-gold.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+  <Nav />
+  <div class="shell page-hero">
+    <p class="sec-head rise d2"><span>{tr('nav.work')}</span></p>
+    <h1 class="page-h1 rise d3">{tr('work.h1')}</h1>
+    <div class="page-lede rise d5"><p class="f-p">{tr('work.lede')}</p></div>
+  </div>
+</div>
+<Work />
+<section class="flagship" id="sin-thuan">
+  <div class="tex dark" aria-hidden="true"></div>
+  <div class="shell">
+    <p class="sec-head"><span>{tr('work.case')}</span></p>
+    <h2 class="case-h">{tr('work.st.h')}</h2>
+    <p class="f-p case-p">{tr('work.st.p1')}</p>
+    <div class="case-grid">
+      <div class="case-col">
+        <figure class="fl-poster"><img src="/work/sin-thuan/poster-900.jpg" alt="Sin-Thuân film poster" width="900" height="1350" loading="lazy" decoding="async" /></figure>
+        <h3>{tr('work.st.film')}</h3>
+        <p class="f-p">{tr('work.st.film.p')}</p>
+        <a class="link" href="https://youtu.be/3V-EpRgRrXU" target="_blank" rel="noopener">{tr('work.st.watch')}</a>
+      </div>
+      <div class="case-col">
+        <figure class="fl-spread"><img src="/work/sin-thuan/spread-22-23.jpg" alt="Sin-Thuân yearbook, pages 22 and 23" width="2400" height="1527" loading="lazy" decoding="async" /></figure>
+        <figure class="fl-spread"><img src="/work/sin-thuan/spread-26-27.jpg" alt="Sin-Thuân yearbook, pages 26 and 27" width="2400" height="1527" loading="lazy" decoding="async" /></figure>
+        <h3>{tr('work.st.book')}</h3>
+        <p class="f-p">{tr('work.st.book.p')}</p>
+      </div>
+    </div>
+  </div>
+</section>

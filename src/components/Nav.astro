@@ -5,8 +5,8 @@ const tr = t(locale);
 const paths = localePaths(Astro.url.pathname);
 const home = localeRoot(locale);
 const links = [
-  { href: `${home}#work`, label: tr('nav.work') },
-  { href: `${home}#services`, label: tr('nav.services') },
+  { href: `${home}work/`, label: tr('nav.work') },
+  { href: `${home}services/`, label: tr('nav.services') },
   { href: `${home}studio/`, label: tr('nav.studio') },
   { href: `${home}about/`, label: tr('nav.about') },
   { href: `${home}contact/`, label: tr('nav.contact') },

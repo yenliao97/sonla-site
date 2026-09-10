@@ -603,3 +603,15 @@ html[lang="zh-Hant"] .d-card h3{font-family:"Noto Serif TC","PingFang TC",serif;
 html[lang="zh-Hant"] .flagship h2{font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600;letter-spacing:.02em}
 .flagship .acts{margin-top:clamp(22px,3vw,34px)}
 
+/* ---------- work: the Sin-Thuân case ---------- */
+.case-h{margin:0 0 12px;font-family:var(--display);font-weight:400;font-size:clamp(2rem,4vw,3.6rem);line-height:1.05;letter-spacing:-.02em;position:relative;z-index:1}
+html[lang="zh-Hant"] .case-h{font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600;letter-spacing:.02em}
+.case-p{position:relative;z-index:1;max-width:60ch}
+.case-grid{position:relative;z-index:1;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px);margin-top:clamp(32px,4vw,56px);align-items:start}
+@media (max-width:860px){.case-grid{grid-template-columns:1fr}}
+.case-col h3{margin:18px 0 6px;font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2vw,1.8rem);color:var(--gold)}
+html[lang="zh-Hant"] .case-col h3{font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600}
+.case-col .link{display:inline-block;margin-top:8px}
+.fl-spread{margin:0 0 14px;border:1px solid var(--gold-26);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.fl-spread img{display:block;width:100%;height:auto}
+
