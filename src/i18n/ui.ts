@@ -276,6 +276,66 @@ export function localeRoot(locale: Locale) {
   return getRelativeLocaleUrl(locale, '');
 }
 
+// The brief form's options. `value` is what the email and Notion row carry,
+// in English, so Yen reads one vocabulary whichever language the client wrote in.
+export type Option = { value: string; label: string };
+export const needs: Record<Locale, Option[]> = {
+  en: [
+    { value: 'Brand strategy', label: 'Brand strategy' },
+    { value: 'Integrated marketing', label: 'Integrated marketing' },
+    { value: 'Website', label: 'Website' },
+    { value: 'Video production', label: 'Video production' },
+    { value: 'Graphic design', label: 'Graphic design' },
+    { value: 'Social media', label: 'Social media' },
+    { value: 'Photography', label: 'Photography' },
+    { value: 'Event coverage', label: 'Event photo & video' },
+    { value: 'Film / long-form', label: 'Film & long-form production' },
+    { value: 'Event management', label: 'Event management' },
+  ],
+  zh: [
+    { value: 'Brand strategy', label: '品牌策略' },
+    { value: 'Integrated marketing', label: '整合行銷' },
+    { value: 'Website', label: '網站' },
+    { value: 'Video production', label: '影像製作' },
+    { value: 'Graphic design', label: '平面設計' },
+    { value: 'Social media', label: '社群經營' },
+    { value: 'Photography', label: '攝影' },
+    { value: 'Event coverage', label: '活動攝影與錄影' },
+    { value: 'Film / long-form', label: 'Film 與長片製作' },
+    { value: 'Event management', label: '活動企劃與執行' },
+  ],
+};
+export const budgets: Record<Locale, Option[]> = {
+  en: [
+    { value: 'Under CA$5k', label: 'Under CA$5k' },
+    { value: 'CA$5k–15k', label: 'CA$5k–15k' },
+    { value: 'CA$15k–50k', label: 'CA$15k–50k' },
+    { value: 'CA$50k+', label: 'CA$50k+' },
+    { value: 'Not sure yet', label: 'Not sure yet' },
+  ],
+  zh: [
+    { value: 'Under CA$5k', label: '加幣 5 千以下' },
+    { value: 'CA$5k–15k', label: '加幣 5 千到 1 萬 5' },
+    { value: 'CA$15k–50k', label: '加幣 1 萬 5 到 5 萬' },
+    { value: 'CA$50k+', label: '加幣 5 萬以上' },
+    { value: 'Not sure yet', label: '還不確定' },
+  ],
+};
+export const timelines: Record<Locale, Option[]> = {
+  en: [
+    { value: 'As soon as possible', label: 'As soon as possible' },
+    { value: 'This quarter', label: 'This quarter' },
+    { value: 'This year', label: 'This year' },
+    { value: 'Just exploring', label: 'Just exploring' },
+  ],
+  zh: [
+    { value: 'As soon as possible', label: '越快越好' },
+    { value: 'This quarter', label: '這一季' },
+    { value: 'This year', label: '今年內' },
+    { value: 'Just exploring', label: '先了解看看' },
+  ],
+};
+
 // Given the current pathname, the same page in each language.
 export function localePaths(pathname: string) {
   const base = pathname.replace(/^\/zh(\/|$)/, '/').replace(/^\//, '');
