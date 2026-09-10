@@ -614,4 +614,5 @@ html[lang="zh-Hant"] .case-col h3{font-family:"Noto Serif TC","PingFang TC",seri
 .case-col .link{display:inline-block;margin-top:8px}
 .fl-spread{margin:0 0 14px;border:1px solid var(--gold-26);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .fl-spread img{display:block;width:100%;height:auto}
-
+.steps-lg{margin:0;padding:0}
+.steps-lg .when{font-variant-numeric:tabular-nums}

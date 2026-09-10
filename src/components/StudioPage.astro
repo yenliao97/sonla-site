@@ -1,6 +1,6 @@
 ---
 import Nav from './Nav.astro';
-import { disciplines, localeRoot, t, work, type Locale } from '../i18n/ui';
+import { disciplines, localeRoot, process, t, work, type Locale } from '../i18n/ui';
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const tr = t(locale);
 const root = localeRoot(locale);
@@ -39,19 +39,13 @@ const STAR = 'M50,0L4.16,1.72L12.02,12.02L1.72,4.16L0,50L-1.72,4.16L-12.02,12.02
 
 <section class="flagship">
   <div class="tex dark" aria-hidden="true"></div>
-  <div class="shell fl-grid">
-    <figure class="fl-poster">
-      <img src="/work/sin-thuan/poster-900.jpg" alt="Sin-Thuân film poster" width="900" height="1350" loading="lazy" decoding="async" />
-    </figure>
-    <div class="fl-copy">
-      <p class="sec-head"><span>{tr('studio.flagship')}</span></p>
-      <h2>{tr('studio.flag.title')}</h2>
-      <p class="f-p">{tr('studio.flag.p')}</p>
-      <div class="acts">
-        <a class="btn" href="https://youtu.be/3V-EpRgRrXU" target="_blank" rel="noopener">{tr('studio.flag.watch')}</a>
-        <a class="link" href={`${root}#work`}>{tr('studio.flag.book')}</a>
-      </div>
-    </div>
+  <div class="shell f-wrap">
+    <p class="sec-head"><span>{tr('studio.process')}</span></p>
+    <ol class="creds creds--lg steps-lg">
+      {process[locale].map((st, i) => (
+        <li><span class="when">{String(i + 1).padStart(2, '0')}</span><div><p class="what">{st.h}</p><p class="detail">{st.p}</p></div></li>
+      ))}
+    </ol>
   </div>
 </section>
 
