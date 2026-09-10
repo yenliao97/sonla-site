@@ -28,10 +28,10 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
       <p class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></p>
 
       <div class="row two">
-        <label class="field"><span>{tr('f.name')}</span><input name="name" type="text" required autocomplete="name" /></label>
+        <label class="field req"><span>{tr('f.name')}</span><input name="name" type="text" required autocomplete="name" aria-required="true" /></label>
         <label class="field"><span>{tr('f.company')}</span><input name="company" type="text" autocomplete="organization" /></label>
       </div>
-      <label class="field"><span>{tr('f.email')}</span><input name="email" type="email" required autocomplete="email" inputmode="email" /></label>
+      <label class="field req"><span>{tr('f.email')}</span><input name="email" type="email" required autocomplete="email" inputmode="email" aria-required="true" /></label>
 
       <fieldset class="field chips">
         <legend>{tr('f.needs')} <small>{tr('f.needs.hint')}</small></legend>

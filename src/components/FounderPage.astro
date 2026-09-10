@@ -9,14 +9,19 @@ const creds = credentials[locale];
 <div class="stage stage--page">
   <div class="tex dark" aria-hidden="true"></div>
   <Nav />
-  <div class="shell page-hero">
-    <p class="sec-head rise d2"><span>{tr('sec.about')}</span></p>
-    <h1 class="rise d3">{tr('founder.name')}</h1>
-    <p class="f-role rise d4">{tr('founder.role')}</p>
-    <div class="page-lede rise d5">
-      <p class="f-p">{tr('founder.p1')}</p>
-      <p class="f-p">{tr('founder.p2')}</p>
+  <div class="shell page-hero page-hero--split">
+    <div>
+      <p class="sec-head rise d2"><span>{tr('sec.about')}</span></p>
+      <h1 class="rise d3">{tr('founder.name')}</h1>
+      <p class="f-role rise d4">{tr('founder.role')}</p>
+      <div class="page-lede rise d5">
+        <p class="f-p">{tr('founder.p1')}</p>
+        <p class="f-p">{tr('founder.p2')}</p>
+      </div>
     </div>
+    <figure class="f-card rise d5">
+      <img src="/brand/business-card.jpg" alt="" width="1600" height="1077" loading="eager" decoding="async" />
+    </figure>
   </div>
 </div>
 <section class="founder founder--page">

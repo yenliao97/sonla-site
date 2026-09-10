@@ -11,18 +11,13 @@
   /* ---------- brand cursor ---------- */
   const cur = document.querySelector('.cursor');
   if (cur && fine && !reduce) {
-    let cx = innerWidth / 2, cy = innerHeight / 2, px = cx, py = cy, seen = false;
+    let seen = false;
     addEventListener('pointermove', (e) => {
-      cx = e.clientX; cy = e.clientY;
-      if (!seen) { seen = true; px = cx; py = cy; root.classList.add('has-cursor'); }
-      const link = e.target.closest && e.target.closest('a,button');
+      if (!seen) { seen = true; root.classList.add('has-cursor'); }
+      cur.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0) translate(-50%,-50%)`;
+      const link = e.target.closest && e.target.closest('a,button,input,textarea,label');
       root.classList.toggle('on-link', !!link);
     }, { passive: true });
-    (function trail() {
-      px += (cx - px) * 0.2; py += (cy - py) * 0.2;
-      cur.style.transform = `translate3d(${px}px,${py}px,0) translate(-50%,-50%)`;
-      requestAnimationFrame(trail);
-    })();
   }
 
   /* ---------- services: one line open at a time ---------- */

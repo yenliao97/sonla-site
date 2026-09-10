@@ -57,9 +57,9 @@ export const ui = {
     'meta.founder.description':
       'Yen Liao is the founder and lead strategist of Sonla Marketing in Vancouver: brand strategist, filmmaker, Communication Officer of Mensa International.',
     'contact.title': 'Start a project',
-    'contact.lede': 'Tell us what you are trying to do. Two business days later you will have a reply from Yen, not a form letter.',
+    'contact.lede': 'Tell us what you are trying to do. Within two business days you will have a reply from a person, not a form letter.',
     'contact.next': 'What happens next',
-    'contact.step1': 'Yen reads it and replies within two business days.',
+    'contact.step1': 'We read it and reply within two business days.',
     'contact.step2': 'A thirty-minute call to get the brief right.',
     'contact.step3': 'A proposal with scope, timeline and the numbers we will be held to.',
     'contact.direct': 'Prefer email?',
@@ -76,12 +76,12 @@ export const ui = {
     'f.submit': 'Send the brief',
     'f.sending': 'Sending…',
     'f.success.h': 'Got it.',
-    'f.success.p': 'Your brief is in. Yen will reply within two business days.',
+    'f.success.p': 'Your brief is in. We will reply within two business days.',
     'f.error': 'That did not go through. Email us directly and we will pick it up.',
     'f.required': 'Please fill this in.',
     'f.email.invalid': 'That email does not look right.',
     'meta.contact.title': 'Start a project — Sonla Marketing',
-    'meta.contact.description': 'Send Sonla Marketing a short brief: what you need, budget, timeline. Yen replies within two business days.',
+    'meta.contact.description': 'Send Sonla Marketing a short brief: what you need, budget, timeline. We reply within two business days.',
     'foot.copy': '© 2026 Sonla Marketing Ltd.',
   },
   zh: {
@@ -133,9 +133,9 @@ export const ui = {
     'meta.founder.description':
       'Yen Liao 是溫哥華 Sonla Marketing 的創辦人與首席策略：品牌策略、影像創作，Mensa International 的 Communication Officer。',
     'contact.title': '開始合作',
-    'contact.lede': '告訴我們你想做什麼。兩個工作天內你會收到 Yen 本人的回覆，不是罐頭信。',
+    'contact.lede': '告訴我們你想做什麼。兩個工作天內你會收到真人的回覆，不是罐頭信。',
     'contact.next': '接下來會發生什麼',
-    'contact.step1': 'Yen 讀完，兩個工作天內回覆。',
+    'contact.step1': '我們讀完，兩個工作天內回覆。',
     'contact.step2': '三十分鐘通話，把需求談清楚。',
     'contact.step3': '一份提案：範圍、時程，以及我們要對哪些數字負責。',
     'contact.direct': '想直接寫信？',
@@ -152,12 +152,12 @@ export const ui = {
     'f.submit': '送出',
     'f.sending': '送出中…',
     'f.success.h': '收到了。',
-    'f.success.p': 'Yen 會在兩個工作天內回覆。',
+    'f.success.p': '我們會在兩個工作天內回覆。',
     'f.error': '沒有送出去。直接寫信給我們，我們會接手。',
     'f.required': '這欄要填。',
     'f.email.invalid': '這個 email 看起來不對。',
     'meta.contact.title': '開始合作 — Sonla Marketing',
-    'meta.contact.description': '給 Sonla Marketing 一份簡短的需求：要做什麼、預算、時程。Yen 兩個工作天內回覆。',
+    'meta.contact.description': '給 Sonla Marketing 一份簡短的需求：要做什麼、預算、時程。我們兩個工作天內回覆。',
     'foot.copy': '© 2026 Sonla Marketing Ltd.',
   },
 } as const;
@@ -209,27 +209,45 @@ export const services: Record<Locale, string[]> = {
 // Selected work. Empty until Yen supplies case studies; the cards below are
 // honest placeholders that say so on the page.
 // stat: the one line of result that earns the card. No stat = still in preparation.
-export type Work = { title: string; tag: string; stat?: string; image?: string; alt?: string; href?: string };
+export type Work = {
+  title: string; tag: string; stat?: string; image?: string; alt?: string; href?: string;
+  figures?: { n: string; l: string }[]; // a typographic data card instead of an image
+  wide?: boolean;                        // first row: two wide cards, then three
+};
 export const work: Record<Locale, Work[]> = {
   en: [
-    { title: 'Sin-Thuân · Carrying the Torch', tag: 'Documentary · produced by Sonla',
+    { title: 'Sin-Thuân · Carrying the Torch', tag: 'Documentary · produced by Sonla', wide: true,
       stat: 'Top three, VTFS Short Film Contest 2026. For the Greater Vancouver Taiwanese-Canadian Association.',
       image: '/work/sin-thuan/poster-900.jpg', alt: 'Sin-Thuân film poster: portraits of Taiwanese-Canadian elders above the title in gold calligraphy' },
+    { title: 'Photography', tag: 'Cars · sport · events · studio', wide: true,
+      stat: 'Four disciplines, one eye. Commissions for brands, teams and events.',
+      image: '/work/photography/grid-1800.jpg', alt: 'Four photographs in a grid: a white Mercedes G-Class, a basketball tip-off, a team huddle, a training drill' },
     { title: 'Ontario Counterattack', tag: 'YouTube · end-to-end production',
-      stat: 'Monetized in two weeks. Four million views in six months.' },
+      stat: 'Monetized in two weeks. Four million views in six months.',
+      figures: [{ n: '1.04M', l: 'views · last 28 days' }, { n: '61.6K', l: 'hours watched' }, { n: '+3.6K', l: 'subscribers' }] },
+    { title: 'Taiwan Frogcast', tag: 'Website · bilingual · nonprofit media', href: 'https://www.twfrogcast.org/',
+      stat: 'Designed and built: hand-drawn explainers, sourced articles, English and Chinese.',
+      image: '/work/twfrogcast/home-1800.jpg', alt: 'The Taiwan Frogcast homepage: a row of hand-drawn frog characters under the headline Taiwan, in our own words' },
     { title: 'Sin-Thuân · the yearbook', tag: 'Editorial design · 92 pages',
       stat: 'Fifty years of the Association, told by the people who were there.',
-      image: '/work/sin-thuan/spread-22-23.jpg', alt: 'Two facing pages of the Sin-Thuân yearbook, black and gold, with a portrait and a large numeral' },
+      image: '/work/sin-thuan/page-23.jpg', alt: 'A page of the Sin-Thuân yearbook: a portrait beside a large gold numeral on black' },
   ],
   zh: [
-    { title: '薪傳 Sin-Thuân', tag: '紀錄片・Sonla 製片',
+    { title: '薪傳 Sin-Thuân', tag: '紀錄片・Sonla 製片', wide: true,
       stat: 'VTFS 短片競賽 2026 前三名。為大溫哥華台灣同鄉會製作。',
       image: '/work/sin-thuan/poster-900.jpg', alt: '《薪傳》海報：台裔加拿大長輩群像，金色書法標題' },
+    { title: '攝影', tag: '汽車・運動・活動・棚拍', wide: true,
+      stat: '四種題材，同一雙眼睛。接品牌、球隊與活動的委託。',
+      image: '/work/photography/grid-1800.jpg', alt: '四格照片：白色賓士 G-Class、籃球跳球、球隊集氣、訓練排練' },
     { title: '翁達瑞的逆襲', tag: 'YouTube・全權製作',
-      stat: '兩週達成 YPP 營利資格，半年累積四百萬觀看。' },
+      stat: '兩週達成 YPP 營利資格，半年累積四百萬觀看。',
+      figures: [{ n: '1.04M', l: '近 28 天觀看' }, { n: '61.6K', l: '觀看小時' }, { n: '+3.6K', l: '訂閱' }] },
+    { title: 'Taiwan Frogcast', tag: '網站・雙語・非營利媒體', href: 'https://www.twfrogcast.org/',
+      stat: '設計與建置：手繪解說影片、有出處的文章，中英雙語。',
+      image: '/work/twfrogcast/home-1800.jpg', alt: 'Taiwan Frogcast 首頁：一排手繪青蛙角色，標題 Taiwan, in our own words' },
     { title: '薪傳・紀念年刊', tag: '刊物排版・92 頁',
       stat: '同鄉會五十年，由親歷的人來說。',
-      image: '/work/sin-thuan/spread-22-23.jpg', alt: '《薪傳》年刊跨頁，黑金配色，人物肖像與大數字' },
+      image: '/work/sin-thuan/page-23.jpg', alt: '《薪傳》年刊內頁，黑金配色，人物肖像與大數字' },
   ],
 };
 
@@ -303,6 +321,7 @@ export const needs: Record<Locale, Option[]> = {
     { value: 'Event coverage', label: 'Event photo & video' },
     { value: 'Film / long-form', label: 'Film & long-form production' },
     { value: 'Event management', label: 'Event management' },
+    { value: 'Other', label: 'Something else' },
   ],
   zh: [
     { value: 'Brand strategy', label: '品牌策略' },
@@ -315,6 +334,7 @@ export const needs: Record<Locale, Option[]> = {
     { value: 'Event coverage', label: '活動攝影與錄影' },
     { value: 'Film / long-form', label: 'Film 與長片製作' },
     { value: 'Event management', label: '活動企劃與執行' },
+    { value: 'Other', label: '其他' },
   ],
 };
 export const budgets: Record<Locale, Option[]> = {

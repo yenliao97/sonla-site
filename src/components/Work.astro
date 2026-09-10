@@ -3,6 +3,7 @@ import { work, t, type Locale } from '../i18n/ui';
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const tr = t(locale);
 const items = work[locale];
+const STAR = 'M50,0L4.16,1.72L12.02,12.02L1.72,4.16L0,50L-1.72,4.16L-12.02,12.02L-4.16,1.72L-50,0L-4.16,-1.72L-12.02,-12.02L-1.72,-4.16L0,-50L1.72,-4.16L12.02,-12.02L4.16,-1.72Z';
 ---
 <section class="work" id="work">
   <div class="tex" aria-hidden="true"></div>
@@ -11,16 +12,27 @@ const items = work[locale];
     <p class="sec-head"><span>{tr('sec.work')}</span></p>
     <p class="sec-lede">{tr('sec.work.lede')}</p>
     <div class="w-grid">
-      {items.map((w) => (
-        <article class:list={['w-card', { 'has-img': !!w.image }]}>
-          {w.image && <img class="w-img" src={w.image} alt={w.alt ?? ''} loading="lazy" decoding="async" />}
-          <svg class="w-mark" viewBox="-52 -52 104 104" aria-hidden="true"><path d="M50,0L4.16,1.72L12.02,12.02L1.72,4.16L0,50L-1.72,4.16L-12.02,12.02L-4.16,1.72L-50,0L-4.16,-1.72L-12.02,-12.02L-1.72,-4.16L0,-50L1.72,-4.16L12.02,-12.02L4.16,-1.72Z" fill="none" stroke="currentColor" stroke-width=".7" vector-effect="non-scaling-stroke"></path></svg>
-          {!w.stat && <span class="soon">{tr('sec.work.soon')}</span>}
-          <span class="tag">{w.tag}</span>
-          <h3>{w.title}</h3>
-          {w.stat && <p class="stat">{w.stat}</p>}
-        </article>
-      ))}
+      {items.map((w) => {
+        const Tag = w.href ? 'a' : 'article';
+        const linkProps = w.href ? { href: w.href, target: '_blank', rel: 'noopener' } : {};
+        return (
+          <Tag class:list={['w-card', { 'has-img': !!w.image, 'has-figs': !!w.figures, wide: !!w.wide }]} {...linkProps}>
+            {w.image && <img class="w-img" src={w.image} alt={w.alt ?? ''} loading="lazy" decoding="async" />}
+            <svg class="w-mark" viewBox="-52 -52 104 104" aria-hidden="true"><path d={STAR} fill="none" stroke="currentColor" stroke-width=".7" vector-effect="non-scaling-stroke"></path></svg>
+            {w.figures && (
+              <div class="w-figs">
+                {w.figures.map((f, i) => (
+                  <div class:list={['w-fig', { lead: i === 0 }]}><span class="n">{f.n}</span><span class="l">{f.l}</span></div>
+                ))}
+              </div>
+            )}
+            {!w.stat && !w.figures && <span class="soon">{tr('sec.work.soon')}</span>}
+            <span class="tag">{w.tag}{w.href && <span class="ext" aria-hidden="true"> ↗</span>}</span>
+            <h3>{w.title}</h3>
+            {w.stat && <p class="stat">{w.stat}</p>}
+          </Tag>
+        );
+      })}
     </div>
   </div>
 </section>
