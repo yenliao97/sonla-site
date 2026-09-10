@@ -209,24 +209,32 @@ export const services: Record<Locale, string[]> = {
 // Selected work. Empty until Yen supplies case studies; the cards below are
 // honest placeholders that say so on the page.
 // stat: the one line of result that earns the card. No stat = still in preparation.
-export type Work = { title: string; tag: string; stat?: string; href?: string };
+export type Work = { title: string; tag: string; stat?: string; image?: string; alt?: string; href?: string };
 export const work: Record<Locale, Work[]> = {
   en: [
+    { title: 'Sin-Thuân · Carrying the Torch', tag: 'Documentary · produced by Sonla',
+      stat: 'Top three, VTFS Short Film Contest 2026. For the Greater Vancouver Taiwanese-Canadian Association.',
+      image: '/work/sin-thuan/poster-900.jpg', alt: 'Sin-Thuân film poster: portraits of Taiwanese-Canadian elders above the title in gold calligraphy' },
     { title: 'Ontario Counterattack', tag: 'YouTube · end-to-end production',
       stat: 'Monetized in two weeks. Four million views in six months.' },
-    { title: 'Case study two', tag: 'Brand & web' },
-    { title: 'Case study three', tag: 'Editorial design' },
+    { title: 'Sin-Thuân · the yearbook', tag: 'Editorial design · 92 pages',
+      stat: 'Fifty years of the Association, told by the people who were there.',
+      image: '/work/sin-thuan/spread-22-23.jpg', alt: 'Two facing pages of the Sin-Thuân yearbook, black and gold, with a portrait and a large numeral' },
   ],
   zh: [
+    { title: '薪傳 Sin-Thuân', tag: '紀錄片・Sonla 製片',
+      stat: 'VTFS 短片競賽 2026 前三名。為大溫哥華台灣同鄉會製作。',
+      image: '/work/sin-thuan/poster-900.jpg', alt: '《薪傳》海報：台裔加拿大長輩群像，金色書法標題' },
     { title: '翁達瑞的逆襲', tag: 'YouTube・全權製作',
       stat: '兩週達成 YPP 營利資格，半年累積四百萬觀看。' },
-    { title: '案例二', tag: '品牌與網站' },
-    { title: '案例三', tag: '刊物排版' },
+    { title: '薪傳・紀念年刊', tag: '刊物排版・92 頁',
+      stat: '同鄉會五十年，由親歷的人來說。',
+      image: '/work/sin-thuan/spread-22-23.jpg', alt: '《薪傳》年刊跨頁，黑金配色，人物肖像與大數字' },
   ],
 };
 
-// Client names. The section renders only when this has entries.
-export const clients: string[] = [];
+// Client logos live in src/data/clients.json, written by the logo-normalising
+// script; the Clients section renders only when that list has entries.
 
 // Founder credentials, newest first. `when` is shown as written; an en dash
 // after a year means ongoing. Facts confirmed by Yen 2026-09-09:
@@ -234,8 +242,10 @@ export const clients: string[] = [];
 export type Credential = { when: string; what: string; detail: string };
 export const credentials: Record<Locale, Credential[]> = {
   en: [
-    { when: '2026', what: 'Vancouver Taiwanese Film Festival',
-      detail: 'Top three in the short film competition, for a documentary Yen filmed.' },
+    { when: '2026', what: 'VTFS Short Film Contest',
+      detail: 'Top three, Vancouver Taiwanese Film Society, for Sin-Thuân (薪傳), the documentary Yen produced.' },
+    { when: '2025', what: 'Cross-country petition drive',
+      detail: 'Organized and led a volunteer petition campaign from Vancouver to Quebec that gathered 2,500 signatures.' },
     { when: '2024–', what: 'Mensa International · Mensa Vancouver',
       detail: 'Communication Officer of Mensa International, leading communications across national groups in more than 90 countries. Vice President of Mensa Vancouver.' },
     { when: '2024', what: 'EntrepreneurGiveBack Movement',
@@ -244,8 +254,10 @@ export const credentials: Record<Locale, Credential[]> = {
       detail: 'Second place among more than 200 institutions across North America, for an integrated marketing plan for The Wall Street Journal.' },
   ],
   zh: [
-    { when: '2026', what: 'Vancouver Taiwanese Film Festival',
-      detail: '短片競賽前三名，紀錄片由 Yen 親自拍攝。' },
+    { when: '2026', what: 'VTFS 短片競賽',
+      detail: '溫哥華台灣電影協會短片競賽前三名，作品《薪傳》，Yen 擔任製片。' },
+    { when: '2025', what: '跨城市連署行動',
+      detail: '發起並帶領志工連署，從溫哥華到魁北克，蒐集兩千五百份連署。' },
     { when: '2024–', what: 'Mensa International・Mensa Vancouver',
       detail: 'Mensa International 的 Communication Officer，領導超過 90 個國家在地組織的國際溝通；同時擔任 Mensa Vancouver 副會長。' },
     { when: '2024', what: 'EntrepreneurGiveBack Movement',

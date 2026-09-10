@@ -1,0 +1,72 @@
+[
+  {
+    "name": "翁達瑞的逆襲 Ontario Counterattack",
+    "file": "/brand/clients/ontario-counterattack.png",
+    "w": 140,
+    "h": 140,
+    "tile": true
+  },
+  {
+    "name": "Taiwan Frogcast",
+    "file": "/brand/clients/taiwan-frogcast.png",
+    "w": 113,
+    "h": 140,
+    "tile": false
+  },
+  {
+    "name": "Greater Vancouver Taiwanese-Canadian Association",
+    "file": "/brand/clients/gvtca.png",
+    "w": 159,
+    "h": 140,
+    "tile": false
+  },
+  {
+    "name": "Egret Music Centre",
+    "file": "/brand/clients/egret-music-centre.png",
+    "w": 204,
+    "h": 140,
+    "tile": true
+  },
+  {
+    "name": "Drive Motorsports",
+    "file": "/brand/clients/drive-motorsports.png",
+    "w": 294,
+    "h": 140,
+    "tile": true
+  },
+  {
+    "name": "Drive Performance",
+    "file": "/brand/clients/drive-performance.png",
+    "w": 360,
+    "h": 89,
+    "tile": false
+  },
+  {
+    "name": "KAG",
+    "file": "/brand/clients/kag.png",
+    "w": 334,
+    "h": 140,
+    "tile": true
+  },
+  {
+    "name": "King's Auto Lease",
+    "file": "/brand/clients/kings-auto-lease.png",
+    "w": 178,
+    "h": 140,
+    "tile": false
+  },
+  {
+    "name": "Pit Lane Hand Car Wash & Detailing",
+    "file": "/brand/clients/pit-lane.png",
+    "w": 204,
+    "h": 140,
+    "tile": true
+  },
+  {
+    "name": "The Home Court",
+    "file": "/brand/clients/home-court.png",
+    "w": 259,
+    "h": 140,
+    "tile": true
+  }
+]

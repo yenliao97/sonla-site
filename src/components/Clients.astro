@@ -1,14 +1,24 @@
 ---
-// Renders nothing until `clients` in i18n/ui.ts has names.
-import { clients, t, type Locale } from '../i18n/ui';
+// One row of client marks at a shared visual height. Logos with their own
+// ground (dark or coloured) stay as small tiles; the rest sit straight on pearl.
+// Data: src/data/clients.json, produced by the logo script (see project log).
+import clients from '../data/clients.json';
+import { t, type Locale } from '../i18n/ui';
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const tr = t(locale);
 ---
 {clients.length > 0 && (
   <section class="clients" aria-label={tr('sec.clients')}>
+    <div class="tex" aria-hidden="true"></div>
     <div class="shell inner">
       <p class="sec-head"><span>{tr('sec.clients')}</span></p>
-      <ul class="c-row">{clients.map((c) => <li>{c}</li>)}</ul>
+      <ul class="c-row">
+        {clients.map((c) => (
+          <li class:list={[{ tile: c.tile }]}>
+            <img src={c.file} alt={c.name} width={c.w} height={c.h} loading="lazy" decoding="async" />
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 )}

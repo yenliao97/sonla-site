@@ -268,6 +268,17 @@ html[lang="zh-Hant"] .svc-detail h3{font-family:"Noto Serif TC","PingFang TC",se
 .w-card h3{margin:6px 0 0;font-family:var(--display);font-weight:400;
   font-size:clamp(1.2rem,1.8vw,1.7rem);letter-spacing:-.01em}
 html[lang="zh-Hant"] .w-card h3{font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600}
+/* image cards: the artwork fills the card, copy sits on a navy gradient at the foot */
+.w-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;
+  transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.w-card.has-img:hover .w-img{transform:scale(1.04)}
+.w-card.has-img{color:var(--pearl);border-color:var(--gold-26)}
+.w-card.has-img::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,26,51,0) 38%,rgba(20,26,51,.82) 74%,rgba(20,26,51,.94) 100%)}
+.w-card.has-img > :not(.w-img){position:relative;z-index:1}
+.w-card.has-img .w-mark{display:none}
+.w-card.has-img .tag{color:var(--gold)}
+.w-card.has-img .stat{color:var(--pearl-82);border-top-color:var(--gold-26)}
 .w-card .stat{margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(36,45,81,.14);
   font-size:.92rem;line-height:1.55;color:var(--ink-86);max-width:30ch}
 .w-card:has(.stat){background:linear-gradient(160deg,#1E2749 0%,var(--ink) 100%);
@@ -278,8 +289,14 @@ html[lang="zh-Hant"] .w-card h3{font-family:"Noto Serif TC","PingFang TC",serif;
 
 /* ---------- clients (renders only with data) ---------- */
 .clients{background:var(--pearl);color:var(--ink);padding-block:clamp(40px,5vw,72px);border-top:1px solid rgba(36,45,81,.1)}
-.c-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,48px);
-  font-family:var(--display);font-size:clamp(1.1rem,1.6vw,1.5rem);color:var(--ink-70)}
+.clients{position:relative;overflow:hidden}
+.c-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;
+  gap:clamp(18px,2.6vw,40px) clamp(22px,3.2vw,52px)}
+.c-row li{display:flex;align-items:center;height:clamp(44px,5vw,64px);
+  filter:grayscale(1);opacity:.78;transition:filter .35s ease,opacity .35s ease}
+.c-row li:hover{filter:none;opacity:1}
+.c-row img{height:100%;width:auto;max-width:clamp(110px,14vw,180px);object-fit:contain}
+.c-row li.tile img{border-radius:6px;box-shadow:0 0 0 1px rgba(36,45,81,.08)}
 
 /* ---------- founder (navy): home teaser and the standalone page ---------- */
 .founder{position:relative;background:var(--ink);color:var(--pearl);overflow:hidden;
