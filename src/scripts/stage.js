@@ -8,6 +8,20 @@
   const fine = matchMedia('(pointer: fine)').matches;
   const $ = (id) => document.getElementById(id);
 
+  /* ---------- mobile menu ---------- */
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('menu');
+  if (toggle && menu) {
+    const set = (open) => {
+      menu.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      root.classList.toggle('menu-open', open);
+    };
+    toggle.addEventListener('click', () => set(menu.hidden));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) set(false); });
+  }
+
   /* ---------- brand cursor ---------- */
   const cur = document.querySelector('.cursor');
   if (cur && fine && !reduce) {

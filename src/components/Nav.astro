@@ -4,16 +4,19 @@ const locale = (Astro.currentLocale ?? 'en') as Locale;
 const tr = t(locale);
 const paths = localePaths(Astro.url.pathname);
 const home = localeRoot(locale);
+const links = [
+  { href: `${home}#work`, label: tr('nav.work') },
+  { href: `${home}#services`, label: tr('nav.services') },
+  { href: `${home}about/`, label: tr('nav.about') },
+  { href: `${home}contact/`, label: tr('nav.contact') },
+];
 ---
 <header class="shell nav rise d1">
   <a class="mark" href={home} aria-label="Sonla Marketing">
     <img src="/brand/logo-white.png" alt="Sonla Marketing" width="720" height="230" />
   </a>
   <nav class="nav-links">
-    <a href={`${home}#work`}>{tr('nav.work')}</a>
-    <a href={`${home}#services`}>{tr('nav.services')}</a>
-    <a href={`${home}about/`}>{tr('nav.about')}</a>
-    <a href={`${home}contact/`}>{tr('nav.contact')}</a>
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
   </nav>
   <div class="nav-right">
     <div class="lang" role="group" aria-label={tr('nav.lang')}>
@@ -22,5 +25,23 @@ const home = localeRoot(locale);
       <a href={paths.zh} aria-current={locale === 'zh' ? 'page' : undefined} lang="zh-Hant">中</a>
     </div>
     <a class="nav-cta" href={`${home}contact/`}>{tr('cta.start')}</a>
+    <button class="nav-toggle" type="button" aria-label={tr('nav.menu')} aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
+
+<div class="menu" id="menu" hidden>
+  <div class="tex dark" aria-hidden="true"></div>
+  <nav class="menu-links" aria-label={tr('nav.menu')}>
+    {links.map((l, i) => <a href={l.href} style={`--i:${i}`}>{l.label}</a>)}
+  </nav>
+  <div class="menu-foot">
+    <div class="lang" role="group" aria-label={tr('nav.lang')}>
+      <a href={paths.en} aria-current={locale === 'en' ? 'page' : undefined} lang="en">EN</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href={paths.zh} aria-current={locale === 'zh' ? 'page' : undefined} lang="zh-Hant">中</a>
+    </div>
+    <a class="btn" href={`${home}contact/`}>{tr('cta.start')}</a>
+  </div>
+</div>

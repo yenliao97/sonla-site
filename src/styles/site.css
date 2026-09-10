@@ -330,7 +330,9 @@ html[lang="zh-Hant"] .w-card h3{font-family:"Noto Serif TC","PingFang TC",serif;
 .page-hero h1.page-h1,.about .page-h1{max-width:18ch;text-wrap:balance}
 .page-h1{white-space:pre-line}
 html[lang="zh-Hant"] .page-h1{font-size:clamp(1.9rem,3.8vw,3.4rem);line-height:1.35;max-width:none}
-html[lang="zh-Hant"] .page-lede .f-p{max-width:30ch;line-height:2.05;font-size:1rem}
+html[lang="zh-Hant"] .page-lede .f-p{max-width:42ch;line-height:1.95;font-size:1.02rem}
+html[lang="zh-Hant"] .page-hero--split .f-p{max-width:none}
+html[lang="zh-Hant"] .page-hero--split{grid-template-columns:1fr .9fr}
 html[lang="zh-Hant"] .founder h2,html[lang="zh-Hant"] .page-hero h1,html[lang="zh-Hant"] .page-h1{
   font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600;letter-spacing:.02em}
 .f-role{margin:10px 0 clamp(18px,2.4vw,28px);font-family:var(--util);font-size:.78rem;font-weight:400;
@@ -488,10 +490,32 @@ html[lang="zh-Hant"] .track li{letter-spacing:.14em}
   .gilt{color:var(--gold);background:none;-webkit-text-fill-color:currentColor}
   .cursor{display:none}
 }
+/* ---------- mobile menu ---------- */
+.nav-toggle{display:none;width:44px;height:44px;margin-right:-10px;position:relative;z-index:70;
+  flex-direction:column;justify-content:center;align-items:center;gap:6px}
+.nav-toggle span{display:block;width:22px;height:1.5px;background:var(--pearl);
+  transition:transform .35s cubic-bezier(.2,.7,.3,1),opacity .25s ease}
+html.menu-open .nav-toggle span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+html.menu-open .nav-toggle span:nth-child(2){opacity:0}
+html.menu-open .nav-toggle span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:60;background:var(--ink);color:var(--pearl);
+  display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,6vh,48px);
+  padding:calc(var(--pad) + 56px) var(--pad) var(--pad)}
+.menu-links{display:flex;flex-direction:column;gap:clamp(10px,2.4vh,20px);position:relative;z-index:1}
+.menu-links a{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,9vw,3.4rem);
+  line-height:1.05;letter-spacing:-.02em;color:var(--pearl);
+  animation:rise .6s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(.06s * var(--i))}
+html[lang="zh-Hant"] .menu-links a{font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600;letter-spacing:.02em}
+.menu-foot{position:relative;z-index:1;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.menu-foot .lang{font-size:.9rem}
+html.menu-open{overflow:hidden}
 @media (max-width:760px){
   .nav-links,.nav-cta{display:none}
   .nav{gap:14px}
+  .nav-toggle{display:flex}
+  .nav-right{gap:10px}
 }
+@media (min-width:761px){.menu{display:none !important}}
 
 /* ---------- inquiry: the brief ---------- */
 .page-hero--short{padding-bottom:clamp(36px,5vw,72px)}
