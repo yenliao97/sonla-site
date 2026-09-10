@@ -171,7 +171,7 @@ export const ui = {
     'meta.contact.title': '開始合作 — Sonla Marketing',
     'meta.contact.description': '給 Sonla Marketing 一份簡短的需求：要做什麼、預算、時程。我們兩個工作天內回覆。',
     'about.eyebrow': '關於 Sonla',
-    'about.h1': '一間行銷事務所，名字是台語，地址在溫哥華。',
+    'about.h1': '一間行銷事務所，\n名字是台語，\n地址在溫哥華。',
     'about.p1':
       'Sonla Marketing Ltd. 是一間充滿熱情與創意的行銷事務所。名字來自台語的「爽啦」，是客戶看到成果時發出的那一聲。我們想成為的就是那樣的夥伴：陪著一個品牌，直到它在市場中脫穎而出。',
     'about.p2':
@@ -209,6 +209,10 @@ export const serviceDetails: Record<Locale, Service[]> = {
       items: ['Logo and identity', 'Print and packaging', 'Social and ad creative'] },
     { name: 'Social Media', blurb: 'Calendar, content and community, run week after week.',
       items: ['Content calendar', 'Copy, design and short video', 'Community and inbox'] },
+    { name: 'Paid Media', blurb: 'Media buying on Google, Meta and YouTube, tuned to the number that matters to you.',
+      items: ['Search, display and video campaigns', 'Audience and creative testing', 'Weekly reporting against target'] },
+    { name: 'Photography', blurb: 'Cars, sport, events and studio, shot to be used, not just admired.',
+      items: ['Brand and product', 'Events and competition', 'Studio and portrait'] },
   ],
   zh: [
     { name: '品牌策略', blurb: '在做出任何一件素材之前，先把定位、受眾與訊息定下來。',
@@ -223,6 +227,10 @@ export const serviceDetails: Record<Locale, Service[]> = {
       items: ['Logo 與識別系統', '印刷與包裝', '社群與廣告素材'] },
     { name: '社群經營', blurb: '排程、內容與社群互動，一週一週穩定經營。',
       items: ['內容排程', '文案、設計與短影音', '社群互動與私訊'] },
+    { name: '廣告投放', blurb: 'Google、Meta 與 YouTube 的媒體採買，對準你在乎的那個數字。',
+      items: ['搜尋、多媒體與影音廣告', '受眾與素材測試', '對照目標的每週報告'] },
+    { name: '攝影', blurb: '汽車、運動、活動與棚拍，拍來是要用的，不只是好看。',
+      items: ['品牌與產品', '活動與賽事', '棚拍與人像'] },
   ],
 };
 export const services: Record<Locale, string[]> = {
@@ -237,11 +245,12 @@ export type Work = {
   title: string; tag: string; stat?: string; image?: string; alt?: string; href?: string;
   figures?: { n: string; l: string }[]; // a typographic data card instead of an image
   marks?: string[];                      // small logos shown on a figures card
+  bg?: string;                           // a large, faded mark behind a figures card
   wide?: boolean;                        // first row: two wide cards, then three
 };
 export const work: Record<Locale, Work[]> = {
   en: [
-    { title: 'Sin-Thuân · Carrying the Torch', tag: 'Documentary · produced by Sonla', wide: true,
+    { title: 'Sin-Thuân · Carrying the Torch', tag: 'Documentary · produced by Sonla', wide: true, href: 'https://youtu.be/3V-EpRgRrXU',
       stat: 'Audience Choice Award, VTFS Short Film Contest 2026. For the Greater Vancouver Taiwanese-Canadian Association.',
       image: '/work/sin-thuan/poster-900.jpg', alt: 'Sin-Thuân film poster: portraits of Taiwanese-Canadian elders above the title in gold calligraphy' },
     { title: 'Taiwan Frogcast', tag: 'Website · bilingual · nonprofit media', wide: true, href: 'https://www.twfrogcast.org/',
@@ -250,16 +259,16 @@ export const work: Record<Locale, Work[]> = {
     { title: 'Ontario Counterattack', tag: 'YouTube · end-to-end production',
       stat: 'Monetized in two weeks. Five million views in six months.',
       figures: [{ n: '5M', l: 'views · six months' }, { n: '36K', l: 'subscribers' }, { n: '400K', l: 'watch hours' }],
-      marks: ['/brand/clients/ontario-counterattack.png', '/brand/youtube.svg'] },
+      marks: ['/brand/youtube.svg'], bg: '/brand/clients/ontario-counterattack.png', href: 'https://www.youtube.com/@ontario.counterattack' },
     { title: 'Photography', tag: 'Cars · sport · events · studio',
       stat: 'Four disciplines, one eye. Commissions for brands, teams and events.',
-      image: '/work/photography/grid-1800.jpg', alt: 'Four photographs in a grid: a white Mercedes G-Class, a basketball tip-off, a training drill, a studio set with softboxes' },
+      image: '/work/photography/grid-1800.jpg', alt: 'Four photographs in a grid: a white Mercedes G-Class, a studio set with softboxes, a training drill, a basketball tip-off' },
     { title: 'Sin-Thuân · the yearbook', tag: 'Editorial design · 92 pages',
       stat: 'Fifty years of the Association, told by the people who were there.',
       image: '/work/sin-thuan/page-23-shot.jpg', alt: 'A page of the Sin-Thuân yearbook: a portrait beside a large gold numeral on black' },
   ],
   zh: [
-    { title: '薪傳 Sin-Thuân', tag: '紀錄片・Sonla 製片', wide: true,
+    { title: '薪傳 Sin-Thuân', tag: '紀錄片・Sonla 製片', wide: true, href: 'https://youtu.be/3V-EpRgRrXU',
       stat: 'VTFS 短片競賽 2026 觀眾票選獎。為大溫哥華台灣同鄉會製作。',
       image: '/work/sin-thuan/poster-900.jpg', alt: '《薪傳》海報：台裔加拿大長輩群像，金色書法標題' },
     { title: 'Taiwan Frogcast', tag: '網站・雙語・非營利媒體', wide: true, href: 'https://www.twfrogcast.org/',
@@ -268,10 +277,10 @@ export const work: Record<Locale, Work[]> = {
     { title: '翁達瑞的逆襲', tag: 'YouTube・全權製作',
       stat: '兩週達成 YPP 營利資格，半年累積五百萬觀看。',
       figures: [{ n: '5M', l: '六個月觀看' }, { n: '36K', l: '訂閱' }, { n: '400K', l: '觀看小時' }],
-      marks: ['/brand/clients/ontario-counterattack.png', '/brand/youtube.svg'] },
+      marks: ['/brand/youtube.svg'], bg: '/brand/clients/ontario-counterattack.png', href: 'https://www.youtube.com/@ontario.counterattack' },
     { title: '攝影', tag: '汽車・運動・活動・棚拍',
       stat: '四種題材，同一雙眼睛。接品牌、球隊與活動的委託。',
-      image: '/work/photography/grid-1800.jpg', alt: '四格照片：白色賓士 G-Class、籃球跳球、訓練排練、棚拍現場' },
+      image: '/work/photography/grid-1800.jpg', alt: '四格照片：白色賓士 G-Class、棚拍現場、訓練排練、籃球跳球' },
     { title: '薪傳・紀念年刊', tag: '刊物排版・92 頁',
       stat: '同鄉會五十年，由親歷的人來說。',
       image: '/work/sin-thuan/page-23-shot.jpg', alt: '《薪傳》年刊內頁，黑金配色，人物肖像與大數字' },

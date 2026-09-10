@@ -18,6 +18,7 @@ const STAR = 'M50,0L4.16,1.72L12.02,12.02L1.72,4.16L0,50L-1.72,4.16L-12.02,12.02
         return (
           <Tag class:list={['w-card', { 'has-img': !!w.image, 'has-figs': !!w.figures, wide: !!w.wide }]} {...linkProps}>
             {w.image && <img class="w-img" src={w.image} alt={w.alt ?? ''} loading="lazy" decoding="async" />}
+            {w.bg && <img class="w-bg" src={w.bg} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
             <svg class="w-mark" viewBox="-52 -52 104 104" aria-hidden="true"><path d={STAR} fill="none" stroke="currentColor" stroke-width=".7" vector-effect="non-scaling-stroke"></path></svg>
             {w.marks && (
               <div class="w-marks" aria-hidden="true">

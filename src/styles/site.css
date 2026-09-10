@@ -174,8 +174,8 @@ h1 .it{font-style:italic;font-weight:500}
 }
 .svc{
   display:flex;flex-wrap:wrap;align-items:center;gap:clamp(7px,1vw,13px);
-  margin:0;font-family:var(--util);font-size:clamp(.62rem,.74vw,.74rem);
-  font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--pearl-82);
+  margin:0;font-family:var(--util);font-size:clamp(.6rem,.7vw,.7rem);
+  font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--pearl-82);
 }
 .svc i{width:4px;height:4px;flex:0 0 auto;background:var(--gold);transform:rotate(45deg)}
 @media (max-width:1000px){.stage-foot .slogan{display:none}}
@@ -278,7 +278,7 @@ html[lang="zh-Hant"] .w-card h3{font-family:"Noto Serif TC","PingFang TC",serif;
 .w-card.has-img:hover .w-img{transform:scale(1.04)}
 .w-card.has-img{color:var(--pearl);border-color:var(--gold-26)}
 .w-card.has-img::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(20,26,51,0) 38%,rgba(20,26,51,.82) 74%,rgba(20,26,51,.94) 100%)}
+  background:linear-gradient(180deg,rgba(20,26,51,0) 52%,rgba(20,26,51,.78) 82%,rgba(20,26,51,.94) 100%)}
 .w-card.has-img > :not(.w-img){position:relative;z-index:1}
 .w-card.has-img .w-mark{display:none}
 .w-card.has-img .tag{color:var(--gold)}
@@ -307,16 +307,20 @@ html[lang="zh-Hant"] .w-card h3{font-family:"Noto Serif TC","PingFang TC",serif;
 .clients{position:relative;overflow:hidden}
 .c-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;
   gap:clamp(18px,2.6vw,40px) clamp(22px,3.2vw,52px)}
-.c-row li{display:flex;align-items:center;height:clamp(44px,5vw,64px);
+.c-row li{display:flex;align-items:center;height:clamp(44px,5vw,64px);flex:0 0 auto;
   filter:grayscale(1);opacity:.78;transition:filter .35s ease,opacity .35s ease}
 .c-row li:hover{filter:none;opacity:1}
-.c-row img{height:100%;width:auto;max-width:clamp(110px,14vw,180px);object-fit:contain}
+.c-row a{display:block;height:100%}
+.c-row img{display:block;height:100%;width:auto;max-width:clamp(110px,14vw,180px);object-fit:contain}
 .c-row li.tile img{border-radius:6px;box-shadow:0 0 0 1px rgba(36,45,81,.08)}
 
 /* ---------- founder (navy): home teaser and the standalone page ---------- */
 .founder{position:relative;background:var(--ink);color:var(--pearl);overflow:hidden;
   padding-block:clamp(64px,8vw,130px)}
 .f-wrap{position:relative;z-index:1}
+.f-bg{position:absolute;left:-3%;bottom:-8%;width:clamp(320px,46%,760px);height:auto;opacity:.07;pointer-events:none}
+.f-bg--right{left:auto;bottom:auto;right:-6%;top:22%;width:clamp(320px,42%,720px)}
+.stage--page .shell{position:relative;z-index:2}
 .f-grid2{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,96px);align-items:start}
 @media (max-width:860px){.f-grid2{grid-template-columns:1fr}}
 .founder .sec-head{color:var(--gold)}
@@ -324,6 +328,9 @@ html[lang="zh-Hant"] .w-card h3{font-family:"Noto Serif TC","PingFang TC",serif;
   font-size:clamp(2rem,4vw,3.6rem);line-height:1.05;letter-spacing:-.02em}
 .page-hero h1,.page-h1{font-size:clamp(2.4rem,5vw,4.6rem)}
 .page-hero h1.page-h1,.about .page-h1{max-width:18ch;text-wrap:balance}
+.page-h1{white-space:pre-line}
+html[lang="zh-Hant"] .page-h1{font-size:clamp(1.9rem,3.8vw,3.4rem);line-height:1.35;max-width:none}
+html[lang="zh-Hant"] .page-lede .f-p{max-width:30ch;line-height:2.05;font-size:1rem}
 html[lang="zh-Hant"] .founder h2,html[lang="zh-Hant"] .page-hero h1,html[lang="zh-Hant"] .page-h1{
   font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600;letter-spacing:.02em}
 .f-role{margin:10px 0 clamp(18px,2.4vw,28px);font-family:var(--util);font-size:.78rem;font-weight:400;
@@ -354,6 +361,9 @@ html[lang="zh-Hant"] .creds .what{font-family:"Noto Serif TC","PingFang TC",seri
 .creed-p{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.25rem,1.9vw,1.8rem);line-height:1.4;letter-spacing:-.01em;max-width:30ch;color:var(--ink)}
 html[lang="zh-Hant"] .creed-p{font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600;letter-spacing:.02em;max-width:22ch;line-height:1.6}
 /* logos on the figures card */
+.w-bg{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:72%;height:auto;
+  opacity:.13;filter:saturate(.6);pointer-events:none;border-radius:8px}
+.w-card:has(.w-bg) .w-mark{display:none}
 .w-marks{position:relative;z-index:1;display:flex;align-items:center;gap:14px}
 .w-marks img{height:40px;width:auto;border-radius:6px}
 .w-marks img[src$=".svg"]{height:22px;border-radius:0}
@@ -403,7 +413,7 @@ html[lang="zh-Hant"] .m h3{font-family:"Noto Serif TC","PingFang TC","Microsoft 
 .track li:hover > span{background:var(--gold);color:var(--ink-900);letter-spacing:.28em}
 
 /* ---------- flip: the seam where navy hands over to pearl ---------- */
-.flip{position:relative;height:clamp(480px,100svh,880px);overflow:hidden;background:var(--ink)}
+.flip{position:relative;height:clamp(420px,72svh,660px);overflow:hidden;background:var(--ink)}
 .flip-layer{position:absolute;inset:0;display:grid;place-items:center;padding-inline:var(--pad)}
 .flip-layer.base{background:var(--ink);color:var(--pearl)}
 .flip-layer.over{background:var(--pearl);color:var(--ink);clip-path:inset(100% 0 0 0)}
