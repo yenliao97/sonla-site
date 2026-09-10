@@ -14,6 +14,9 @@
 		"directory": "./dist",
 		"binding": "ASSETS"
 	},
+	"vars": {
+		"NOTION_LEADS_DB": "f1a2ef7361ef403c9eaf2fe267fba32b"
+	},
 	"observability": {
 		"enabled": true
 	}

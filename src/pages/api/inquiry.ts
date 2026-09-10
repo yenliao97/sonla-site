@@ -106,6 +106,7 @@ async function fileInNotion(b: Brief) {
         Message: { rich_text: rt(b.message) },
         Language: { select: { name: b.locale === 'zh' ? '中文' : 'English' } },
         Received: { date: { start: new Date().toISOString() } },
+        Status: { select: { name: 'New' } },
       },
     }),
   });
