@@ -14,9 +14,10 @@ const items = work[locale];
       {items.map((w) => (
         <article class="w-card">
           <svg class="w-mark" viewBox="-52 -52 104 104" aria-hidden="true"><path d="M50,0L4.16,1.72L12.02,12.02L1.72,4.16L0,50L-1.72,4.16L-12.02,12.02L-4.16,1.72L-50,0L-4.16,-1.72L-12.02,-12.02L-1.72,-4.16L0,-50L1.72,-4.16L12.02,-12.02L4.16,-1.72Z" fill="none" stroke="currentColor" stroke-width=".7" vector-effect="non-scaling-stroke"></path></svg>
-          {!w.href && <span class="soon">{tr('sec.work.soon')}</span>}
+          {!w.stat && <span class="soon">{tr('sec.work.soon')}</span>}
           <span class="tag">{w.tag}</span>
           <h3>{w.title}</h3>
+          {w.stat && <p class="stat">{w.stat}</p>}
         </article>
       ))}
     </div>

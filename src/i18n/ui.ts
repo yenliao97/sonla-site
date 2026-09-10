@@ -32,6 +32,7 @@ export const ui = {
     'flip.2': 'Content-driven.',
     'flip.3': 'Results-focused.',
     'metrics.head': 'What we hold ourselves to',
+    'closer.story': 'Sonla is Taiwanese for “hell yeah”. It is the sound a client makes when the numbers come in.',
     'closer.big': 'Let’s make your mark.',
     'closer.email': 'Email',
     'closer.studio': 'Studio',
@@ -81,6 +82,7 @@ export const ui = {
     'flip.2': '內容驅動。',
     'flip.3': '結果導向。',
     'metrics.head': '我們對自己的要求',
+    'closer.story': 'Sonla 來自台語的「爽啦」。那是客戶看到成果時發出的聲音。',
     'closer.big': '一起留下你的印記。',
     'closer.email': '信箱',
     'closer.studio': '據點',
@@ -154,17 +156,20 @@ export const services: Record<Locale, string[]> = {
 
 // Selected work. Empty until Yen supplies case studies; the cards below are
 // honest placeholders that say so on the page.
-export type Work = { title: string; tag: string; href?: string };
+// stat: the one line of result that earns the card. No stat = still in preparation.
+export type Work = { title: string; tag: string; stat?: string; href?: string };
 export const work: Record<Locale, Work[]> = {
   en: [
-    { title: 'Case study one', tag: 'Brand & web' },
-    { title: 'Case study two', tag: 'Integrated marketing' },
-    { title: 'Case study three', tag: 'Social & video' },
+    { title: 'Ontario Counterattack', tag: 'YouTube · end-to-end production',
+      stat: 'Monetized in two weeks. Four million views in six months.' },
+    { title: 'Case study two', tag: 'Brand & web' },
+    { title: 'Case study three', tag: 'Editorial design' },
   ],
   zh: [
-    { title: '案例一', tag: '品牌與網站' },
-    { title: '案例二', tag: '整合行銷' },
-    { title: '案例三', tag: '社群與影像' },
+    { title: '翁達瑞的逆襲', tag: 'YouTube・全權製作',
+      stat: '兩週達成 YPP 營利資格，半年累積四百萬觀看。' },
+    { title: '案例二', tag: '品牌與網站' },
+    { title: '案例三', tag: '刊物排版' },
   ],
 };
 
