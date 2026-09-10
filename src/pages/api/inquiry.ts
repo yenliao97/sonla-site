@@ -48,10 +48,13 @@ async function verifyTurnstile(token: string, ip: string | null) {
   const secret = getSecret('TURNSTILE_SECRET_KEY');
   if (!secret) return true; // not configured: skip (local dev)
   if (!token) return false;
+  // remoteip is deliberately not sent: dual-stack visitors can solve the
+  // challenge over IPv6 and submit over IPv4, which then fails verification.
   const body = new URLSearchParams({ secret, response: token });
-  if (ip) body.set('remoteip', ip);
+  void ip;
   const r = await fetch(TURNSTILE_URL, { method: 'POST', body });
-  const j = (await r.json()) as { success?: boolean };
+  const j = (await r.json()) as { success?: boolean; 'error-codes'?: string[] };
+  if (!j.success) console.error('[inquiry] turnstile rejected:', (j['error-codes'] ?? []).join(',') || 'no-codes');
   return !!j.success;
 }
 
@@ -83,7 +86,10 @@ async function sendEmail(b: Brief) {
       subject: `New brief: ${b.name}${b.company ? ' · ' + b.company : ''}`, text, html,
     }),
   });
-  if (!r.ok) return { sent: false as const, reason: `resend-${r.status}` as const };
+  if (!r.ok) {
+    console.error('[inquiry] resend rejected:', r.status, (await r.text()).slice(0, 300));
+    return { sent: false as const, reason: `resend-${r.status}` as const };
+  }
   return { sent: true as const };
 }
 
