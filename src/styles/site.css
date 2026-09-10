@@ -351,6 +351,15 @@ html[lang="zh-Hant"] .creds .what{font-family:"Noto Serif TC","PingFang TC",seri
 .creds--lg li{padding:clamp(18px,2.2vw,26px) 0;grid-template-columns:7rem 1fr}
 .creds--lg .what{font-size:clamp(1.2rem,1.8vw,1.7rem)}
 .creds--lg .detail{font-size:1rem;max-width:64ch}
+/* certification chips under the track record: name + year, linked when the issuer has a public page */
+.certs{margin-top:clamp(32px,4vw,52px)}
+.cert-row{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.cert{display:inline-flex;align-items:baseline;gap:9px;padding:9px 15px;border:1px solid var(--gold-26);border-radius:999px;
+  font-family:var(--util);font-size:.82rem;font-weight:400;letter-spacing:.03em;color:var(--pearl);text-decoration:none;
+  transition:border-color .2s ease,background-color .2s ease}
+.cert .yr{font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-variant-numeric:tabular-nums}
+a.cert::after{content:"\2197";font-size:.7rem;color:var(--gold);margin-left:-2px}
+a.cert:hover,a.cert:focus-visible{border-color:var(--gold);background:rgba(210,154,85,.08)}
 /* standalone page: a quieter navy stage without the canvas, then the record */
 .stage--page{min-height:auto}
 .stage--navonly{padding-bottom:0}

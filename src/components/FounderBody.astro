@@ -1,7 +1,7 @@
 ---
 // The founder profile: opening split with the business-card mockup, then the record.
 // Used by pages/founder.astro (standalone) and pages/about.astro (second section).
-import { credentials, t, type Locale } from '../i18n/ui';
+import { credentials, certifications, t, type Locale } from '../i18n/ui';
 interface Props { level?: 'h1' | 'h2' }
 const { level = 'h1' } = Astro.props;
 const locale = (Astro.currentLocale ?? 'en') as Locale;
@@ -35,6 +35,18 @@ const Heading = level;
         <li><span class="when">{c.when}</span><div><p class="what">{c.what}</p><p class="detail">{c.detail}</p></div></li>
       ))}
     </ul>
+    <div class="certs">
+      <p class="sec-head"><span>{tr('founder.certs')}</span></p>
+      <ul class="cert-row">
+        {certifications.map((c) => (
+          <li>
+            {c.href
+              ? <a class="cert" href={c.href} target="_blank" rel="noopener">{c.name}<span class="yr">{c.year}</span></a>
+              : <span class="cert">{c.name}<span class="yr">{c.year}</span></span>}
+          </li>
+        ))}
+      </ul>
+    </div>
     <img class="f-sign" src="/brand/monogram-gold.png" alt="" width="180" height="230" aria-hidden="true" />
   </div>
 </section>

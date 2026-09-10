@@ -54,6 +54,7 @@ export const ui = {
     'founder.p2':
       'The philosophy is simple: understand what the client actually needs and what the market will actually reward. Small business or large brand, every plan is tailored, and every dollar is expected to show up in a result.',
     'founder.track': 'Track record',
+    'founder.certs': 'Certifications',
     'founder.more': 'Full profile',
     'meta.founder.title': 'Yen Liao — Founder, Sonla Marketing',
     'meta.founder.description':
@@ -177,6 +178,7 @@ export const ui = {
     'founder.p2':
       'Yen 的行銷理念很簡單：先理解客戶真正需要什麼、市場真正會回報什麼。無論是中小企業還是大型品牌，每一份計畫都量身訂做，每一分投入都要看得到成效。',
     'founder.track': '經歷',
+    'founder.certs': '專業認證',
     'founder.more': '完整介紹',
     'meta.founder.title': 'Yen Liao — Sonla Marketing 創辦人',
     'meta.founder.description':
@@ -390,6 +392,24 @@ export const credentials: Record<Locale, Credential[]> = {
       detail: '為《華爾街日報》規劃整合行銷計畫，在北美 200 多所學校中獲得第二名。' },
   ],
 };
+
+// Professional certifications, newest first. Names stay in English on both
+// locales (proper nouns). `year` is the year issued; GTM shows its expiry
+// because that is the only date on the certificate. `href` only where the
+// issuer has a public verification page (read from the PDFs 2026-09-10).
+export type Certification = { name: string; year: string; href?: string };
+export const certifications: Certification[] = [
+  { name: 'Marketing with Canva', year: '2025' },
+  { name: 'Google Tag Manager Fundamentals', year: 'to 2027' },
+  { name: 'Google Analytics Certification', year: '2024' },
+  { name: 'Semrush Advanced Content Marketing', year: '2023' },
+  { name: 'Yoast SEO for Beginners', year: '2023' },
+  { name: 'Google Ads Search', year: '2021' },
+  { name: 'Google Ads Display', year: '2021' },
+  { name: 'Google Ads Video', year: '2021' },
+  { name: 'Google Analytics IQ', year: '2021' },
+  { name: 'Google Fundamentals of Digital Marketing', year: '2021', href: 'https://learndigital.withgoogle.com/link/1nj0h1pg9a8' },
+];
 
 // The four numbers every engagement is measured on. Funnel order.
 export const metrics: Record<Locale, { h: string; p: string }[]> = {
