@@ -1,0 +1,16 @@
+---
+import Nav from './Nav.astro';
+import Inquiry from './Inquiry.astro';
+import { t, type Locale } from '../i18n/ui';
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const tr = t(locale);
+---
+<div class="stage stage--page">
+  <div class="tex dark" aria-hidden="true"></div>
+  <Nav />
+  <div class="shell page-hero page-hero--short">
+    <h1 class="rise d2">{tr('contact.title')}</h1>
+    <p class="lede rise d3">{tr('contact.lede')}</p>
+  </div>
+</div>
+<Inquiry />

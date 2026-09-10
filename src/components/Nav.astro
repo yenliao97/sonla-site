@@ -13,7 +13,7 @@ const home = localeRoot(locale);
     <a href={`${home}#work`}>{tr('nav.work')}</a>
     <a href={`${home}#services`}>{tr('nav.services')}</a>
     <a href={`${home}founder/`}>{tr('nav.about')}</a>
-    <a href={`${home}#contact`}>{tr('nav.contact')}</a>
+    <a href={`${home}contact/`}>{tr('nav.contact')}</a>
   </nav>
   <div class="nav-right">
     <div class="lang" role="group" aria-label={tr('nav.lang')}>
@@ -21,6 +21,6 @@ const home = localeRoot(locale);
       <span class="sep" aria-hidden="true">/</span>
       <a href={paths.zh} aria-current={locale === 'zh' ? 'page' : undefined} lang="zh-Hant">中</a>
     </div>
-    <a class="nav-cta" href={`${home}#contact`}>{tr('cta.start')}</a>
+    <a class="nav-cta" href={`${home}contact/`}>{tr('cta.start')}</a>
   </div>
 </header>

@@ -1,0 +1,83 @@
+---
+// The brief. Posts to /api/inquiry (src/pages/api/inquiry.ts). Works without
+// JavaScript as a plain form post; scripts/inquiry.js upgrades it in place.
+// `?service=` preselects a need (the Studio page links here that way).
+import { budgets, contact, localeRoot, needs, t, timelines, type Locale } from '../i18n/ui';
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const tr = t(locale);
+const pre = (Astro.url.searchParams.get('service') ?? '').split(',').map((s) => s.trim());
+const sent = Astro.url.searchParams.get('sent') === '1';
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+---
+<section class="inquiry">
+  <div class="tex" aria-hidden="true"></div>
+  <div class="shell inq-grid">
+    <aside class="inq-aside">
+      <p class="sec-head"><span>{tr('contact.next')}</span></p>
+      <ol class="steps">
+        <li>{tr('contact.step1')}</li>
+        <li>{tr('contact.step2')}</li>
+        <li>{tr('contact.step3')}</li>
+      </ol>
+      <p class="inq-direct"><span class="lbl">{tr('contact.direct')}</span><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+    </aside>
+
+    <form class="brief" id="brief" method="post" action="/api/inquiry" novalidate data-sent={sent ? '1' : undefined}>
+      <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="return" value={`${localeRoot(locale)}contact/`} />
+      <p class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></p>
+
+      <div class="row two">
+        <label class="field"><span>{tr('f.name')}</span><input name="name" type="text" required autocomplete="name" /></label>
+        <label class="field"><span>{tr('f.company')}</span><input name="company" type="text" autocomplete="organization" /></label>
+      </div>
+      <label class="field"><span>{tr('f.email')}</span><input name="email" type="email" required autocomplete="email" inputmode="email" /></label>
+
+      <fieldset class="field chips">
+        <legend>{tr('f.needs')} <small>{tr('f.needs.hint')}</small></legend>
+        <div class="chip-row">
+          {needs[locale].map((o) => (
+            <label class="chip"><input type="checkbox" name="needs" value={o.value} checked={pre.includes(o.value)} /><span>{o.label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="row two">
+        <fieldset class="field radios">
+          <legend>{tr('f.budget')} <small>{tr('f.budget.hint')}</small></legend>
+          <div class="chip-row">
+            {budgets[locale].map((o) => (
+              <label class="chip"><input type="radio" name="budget" value={o.value} /><span>{o.label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="field radios">
+          <legend>{tr('f.timeline')}</legend>
+          <div class="chip-row">
+            {timelines[locale].map((o) => (
+              <label class="chip"><input type="radio" name="timeline" value={o.value} /><span>{o.label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <label class="field"><span>{tr('f.message')} <small>{tr('f.message.hint')}</small></span><textarea name="message" rows="6"></textarea></label>
+
+      {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-size="flexible"></div>}
+
+      <div class="submit-row">
+        <button class="btn" type="submit" data-label={tr('f.submit')} data-sending={tr('f.sending')}>{tr('f.submit')}</button>
+        <p class="form-msg" role="status" aria-live="polite" data-error={tr('f.error')} data-required={tr('f.required')} data-email={tr('f.email.invalid')}></p>
+      </div>
+
+      <div class="done" hidden>
+        <p class="done-h">{tr('f.success.h')}</p>
+        <p class="done-p">{tr('f.success.p')}</p>
+      </div>
+    </form>
+  </div>
+</section>
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script>
+  import '../scripts/inquiry.js';
+</script>

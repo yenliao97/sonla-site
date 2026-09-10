@@ -52,10 +52,39 @@ export const ui = {
     'founder.p2':
       'The philosophy is simple: understand what the client actually needs and what the market will actually reward. Small business or large brand, every plan is tailored, and every dollar is expected to show up in a result.',
     'founder.track': 'Track record',
+    'founder.edu': 'Education',
+    'founder.langs': 'Languages',
+    'founder.langs.value': 'English · Mandarin · Taiwanese',
     'founder.more': 'Full profile',
     'meta.founder.title': 'Yen Liao — Founder, Sonla Marketing',
     'meta.founder.description':
       'Yen Liao is the founder and lead strategist of Sonla Marketing in Vancouver: brand strategist, filmmaker, Communication Officer of Mensa International.',
+    'contact.title': 'Start a project',
+    'contact.lede': 'Tell us what you are trying to do. Two business days later you will have a reply from Yen, not a form letter.',
+    'contact.next': 'What happens next',
+    'contact.step1': 'Yen reads it and replies within two business days.',
+    'contact.step2': 'A thirty-minute call to get the brief right.',
+    'contact.step3': 'A proposal with scope, timeline and the numbers we will be held to.',
+    'contact.direct': 'Prefer email?',
+    'f.name': 'Your name',
+    'f.company': 'Company or project',
+    'f.email': 'Email',
+    'f.needs': 'What do you need?',
+    'f.needs.hint': 'Pick everything that applies.',
+    'f.budget': 'Budget',
+    'f.budget.hint': 'Optional. It helps us propose the right size of work.',
+    'f.timeline': 'Timeline',
+    'f.message': 'Tell us about it',
+    'f.message.hint': 'Where you are, where you want to be, anything already decided.',
+    'f.submit': 'Send the brief',
+    'f.sending': 'Sending…',
+    'f.success.h': 'Got it.',
+    'f.success.p': 'Your brief is in. Yen will reply within two business days.',
+    'f.error': 'That did not go through. Email us directly and we will pick it up.',
+    'f.required': 'Please fill this in.',
+    'f.email.invalid': 'That email does not look right.',
+    'meta.contact.title': 'Start a project — Sonla Marketing',
+    'meta.contact.description': 'Send Sonla Marketing a short brief: what you need, budget, timeline. Yen replies within two business days.',
     'foot.copy': '© 2026 Sonla Marketing Ltd.',
   },
   zh: {
@@ -102,10 +131,39 @@ export const ui = {
     'founder.p2':
       'Yen 的行銷理念很簡單：先理解客戶真正需要什麼、市場真正會回報什麼。無論是中小企業還是大型品牌，每一份計畫都量身訂做，每一分投入都要看得到成效。',
     'founder.track': '經歷',
+    'founder.edu': '學歷',
+    'founder.langs': '語言',
+    'founder.langs.value': '英文・華語・台語',
     'founder.more': '完整介紹',
     'meta.founder.title': 'Yen Liao — Sonla Marketing 創辦人',
     'meta.founder.description':
       'Yen Liao 是溫哥華 Sonla Marketing 的創辦人與首席策略：品牌策略、影像創作，Mensa International 的 Communication Officer。',
+    'contact.title': '開始合作',
+    'contact.lede': '告訴我們你想做什麼。兩個工作天內你會收到 Yen 本人的回覆，不是罐頭信。',
+    'contact.next': '接下來會發生什麼',
+    'contact.step1': 'Yen 讀完，兩個工作天內回覆。',
+    'contact.step2': '三十分鐘通話，把需求談清楚。',
+    'contact.step3': '一份提案：範圍、時程，以及我們要對哪些數字負責。',
+    'contact.direct': '想直接寫信？',
+    'f.name': '你的名字',
+    'f.company': '公司或專案',
+    'f.email': 'Email',
+    'f.needs': '需要什麼？',
+    'f.needs.hint': '有幾個選幾個。',
+    'f.budget': '預算',
+    'f.budget.hint': '選填。它幫我們提出大小合適的方案。',
+    'f.timeline': '時程',
+    'f.message': '說說你的狀況',
+    'f.message.hint': '現在在哪、想到哪、已經決定了什麼。',
+    'f.submit': '送出',
+    'f.sending': '送出中…',
+    'f.success.h': '收到了。',
+    'f.success.p': 'Yen 會在兩個工作天內回覆。',
+    'f.error': '沒有送出去。直接寫信給我們，我們會接手。',
+    'f.required': '這欄要填。',
+    'f.email.invalid': '這個 email 看起來不對。',
+    'meta.contact.title': '開始合作 — Sonla Marketing',
+    'meta.contact.description': '給 Sonla Marketing 一份簡短的需求：要做什麼、預算、時程。Yen 兩個工作天內回覆。',
     'foot.copy': '© 2026 Sonla Marketing Ltd.',
   },
 } as const;
@@ -187,9 +245,9 @@ export const credentials: Record<Locale, Credential[]> = {
     { when: '2024–', what: 'Mensa International · Mensa Vancouver',
       detail: 'Communication Officer of Mensa International, leading communications across national groups in more than 90 countries. Vice President of Mensa Vancouver.' },
     { when: '2024', what: 'EntrepreneurGiveBack Movement',
-      detail: 'Led the movement for a nonprofit, with measurable results and lasting social impact.' },
+      detail: 'Led a team of ten for the Vision2Reality Foundation, bringing in more than a hundred new supporters.' },
     { when: '2023', what: 'American Marketing Association collegiate case competition',
-      detail: 'Second place in North America for an integrated marketing plan for The Wall Street Journal, ahead of Ivy League teams.' },
+      detail: 'Second place among more than 200 institutions across North America, for an integrated marketing plan for The Wall Street Journal.' },
   ],
   zh: [
     { when: '2026', what: 'Vancouver Taiwanese Film Festival',
@@ -197,9 +255,9 @@ export const credentials: Record<Locale, Credential[]> = {
     { when: '2024–', what: 'Mensa International・Mensa Vancouver',
       detail: 'Mensa International 的 Communication Officer，領導超過 90 個國家在地組織的國際溝通；同時擔任 Mensa Vancouver 副會長。' },
     { when: '2024', what: 'EntrepreneurGiveBack Movement',
-      detail: '為非營利組織主導這項運動，取得顯著成果並留下正面的社會影響。' },
+      detail: '為 Vision2Reality Foundation 帶領十人團隊主導這項運動，募得一百多位新支持者。' },
     { when: '2023', what: '全美行銷協會（AMA）大學行銷企劃競賽',
-      detail: '為《華爾街日報》規劃整合行銷計畫，獲北美第二名，擊敗常春藤名校。' },
+      detail: '為《華爾街日報》規劃整合行銷計畫，在北美 200 多所學校中獲得第二名。' },
   ],
 };
 
@@ -223,6 +281,82 @@ export const metrics: Record<Locale, { h: string; p: string }[]> = {
 export function localeRoot(locale: Locale) {
   return getRelativeLocaleUrl(locale, '');
 }
+
+// Education, from the resume (2026-09-09).
+export const education: Record<Locale, { when: string; what: string; detail: string }[]> = {
+  en: [
+    { when: '2022–24', what: 'British Columbia Institute of Technology',
+      detail: 'Diploma, Digital Marketing and Branding Strategy. Peer tutor.' },
+    { when: '2017–21', what: 'Fu Jen Catholic University, Taipei',
+      detail: 'Bachelor of Arts, Sociology. President of the department student association; college representative for 2,000 students.' },
+  ],
+  zh: [
+    { when: '2022–24', what: '英屬哥倫比亞理工學院（BCIT）',
+      detail: '數位行銷與品牌策略文憑。校內同儕輔導員。' },
+    { when: '2017–21', what: '輔仁大學',
+      detail: '社會學學士。社會學系學會會長；學院代表，服務六系兩千名學生。' },
+  ],
+};
+
+// The brief form's options. `value` is what the email and Notion row carry,
+// in English, so Yen reads one vocabulary whichever language the client wrote in.
+export type Option = { value: string; label: string };
+export const needs: Record<Locale, Option[]> = {
+  en: [
+    { value: 'Brand strategy', label: 'Brand strategy' },
+    { value: 'Integrated marketing', label: 'Integrated marketing' },
+    { value: 'Website', label: 'Website' },
+    { value: 'Video production', label: 'Video production' },
+    { value: 'Graphic design', label: 'Graphic design' },
+    { value: 'Social media', label: 'Social media' },
+    { value: 'Photography', label: 'Photography' },
+    { value: 'Event coverage', label: 'Event photo & video' },
+    { value: 'Film / long-form', label: 'Film & long-form production' },
+    { value: 'Event management', label: 'Event management' },
+  ],
+  zh: [
+    { value: 'Brand strategy', label: '品牌策略' },
+    { value: 'Integrated marketing', label: '整合行銷' },
+    { value: 'Website', label: '網站' },
+    { value: 'Video production', label: '影像製作' },
+    { value: 'Graphic design', label: '平面設計' },
+    { value: 'Social media', label: '社群經營' },
+    { value: 'Photography', label: '攝影' },
+    { value: 'Event coverage', label: '活動攝影與錄影' },
+    { value: 'Film / long-form', label: 'Film 與長片製作' },
+    { value: 'Event management', label: '活動企劃與執行' },
+  ],
+};
+export const budgets: Record<Locale, Option[]> = {
+  en: [
+    { value: 'Under CA$5k', label: 'Under CA$5k' },
+    { value: 'CA$5k–15k', label: 'CA$5k–15k' },
+    { value: 'CA$15k–50k', label: 'CA$15k–50k' },
+    { value: 'CA$50k+', label: 'CA$50k+' },
+    { value: 'Not sure yet', label: 'Not sure yet' },
+  ],
+  zh: [
+    { value: 'Under CA$5k', label: '加幣 5 千以下' },
+    { value: 'CA$5k–15k', label: '加幣 5 千到 1 萬 5' },
+    { value: 'CA$15k–50k', label: '加幣 1 萬 5 到 5 萬' },
+    { value: 'CA$50k+', label: '加幣 5 萬以上' },
+    { value: 'Not sure yet', label: '還不確定' },
+  ],
+};
+export const timelines: Record<Locale, Option[]> = {
+  en: [
+    { value: 'As soon as possible', label: 'As soon as possible' },
+    { value: 'This quarter', label: 'This quarter' },
+    { value: 'This year', label: 'This year' },
+    { value: 'Just exploring', label: 'Just exploring' },
+  ],
+  zh: [
+    { value: 'As soon as possible', label: '越快越好' },
+    { value: 'This quarter', label: '這一季' },
+    { value: 'This year', label: '今年內' },
+    { value: 'Just exploring', label: '先了解看看' },
+  ],
+};
 
 // Given the current pathname, the same page in each language.
 export function localePaths(pathname: string) {

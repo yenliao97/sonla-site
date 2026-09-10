@@ -1,5 +1,5 @@
 ---
-import { contact, t, type Locale } from '../i18n/ui';
+import { contact, localeRoot, t, type Locale } from '../i18n/ui';
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const tr = t(locale);
 ---
@@ -9,7 +9,7 @@ const tr = t(locale);
     <div>
       <p class="story">{tr('closer.story')}</p>
       <p class="big">{tr('closer.big')}</p>
-      <a class="btn" href={`mailto:${contact.email}`}>{tr('cta.start')}</a>
+      <a class="btn" href={`${localeRoot(locale)}contact/`}>{tr('cta.start')}</a>
     </div>
     <div class="c-meta">
       <span class="lbl">{tr('closer.email')}</span>

@@ -1,6 +1,6 @@
 ---
 import Nav from './Nav.astro';
-import { services, t, type Locale } from '../i18n/ui';
+import { localeRoot, services, t, type Locale } from '../i18n/ui';
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const tr = t(locale);
 const svc = services[locale];
@@ -26,7 +26,7 @@ const svc = services[locale];
       </h1>
       <p class="lede rise d6">{tr('hero.lede')}</p>
       <div class="acts rise d7">
-        <a class="btn" href="#contact">{tr('cta.start')}</a>
+        <a class="btn" href={`${localeRoot(locale)}contact/`}>{tr('cta.start')}</a>
         <a class="link" href="#work">{tr('cta.work')}</a>
       </div>
     </div>
