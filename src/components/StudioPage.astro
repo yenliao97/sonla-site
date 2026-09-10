@@ -1,0 +1,95 @@
+---
+import Nav from './Nav.astro';
+import { disciplines, localeRoot, t, work, type Locale } from '../i18n/ui';
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const tr = t(locale);
+const root = localeRoot(locale);
+const list = disciplines[locale];
+const studioWork = work[locale].filter((w) => /Photography|攝影|Ontario|翁達瑞/.test(w.title));
+const STAR = 'M50,0L4.16,1.72L12.02,12.02L1.72,4.16L0,50L-1.72,4.16L-12.02,12.02L-4.16,1.72L-50,0L-4.16,-1.72L-12.02,-12.02L-1.72,-4.16L0,-50L1.72,-4.16L12.02,-12.02L4.16,-1.72Z';
+---
+<div class="stage stage--page">
+  <div class="tex dark" aria-hidden="true"></div>
+  <img class="f-bg f-bg--right" src="/brand/logo-gold.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+  <Nav />
+  <div class="shell page-hero">
+    <p class="sec-head rise d2"><span>{tr('studio.eyebrow')}</span></p>
+    <h1 class="page-h1 rise d3">{tr('studio.h1')}</h1>
+    <div class="page-lede rise d5"><p class="f-p">{tr('studio.lede')}</p></div>
+  </div>
+</div>
+
+<section class="services" id="what">
+  <div class="tex" aria-hidden="true"></div>
+  <div class="cols" aria-hidden="true"></div>
+  <div class="shell inner">
+    <p class="sec-head"><span>{tr('studio.what')}</span></p>
+    <div class="d-grid">
+      {list.map((d) => (
+        <a class="d-card" href={`${root}contact/?service=${encodeURIComponent(d.pre)}`}>
+          <h3>{d.name}</h3>
+          <p>{d.blurb}</p>
+          <ul>{d.items.map((it) => <li>{it}</li>)}</ul>
+          <span class="d-go" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="flagship">
+  <div class="tex dark" aria-hidden="true"></div>
+  <div class="shell fl-grid">
+    <figure class="fl-poster">
+      <img src="/work/sin-thuan/poster-900.jpg" alt="Sin-Thuân film poster" width="900" height="1350" loading="lazy" decoding="async" />
+    </figure>
+    <div class="fl-copy">
+      <p class="sec-head"><span>{tr('studio.flagship')}</span></p>
+      <h2>{tr('studio.flag.title')}</h2>
+      <p class="f-p">{tr('studio.flag.p')}</p>
+      <div class="acts">
+        <a class="btn" href="https://youtu.be/3V-EpRgRrXU" target="_blank" rel="noopener">{tr('studio.flag.watch')}</a>
+        <a class="link" href={`${root}#work`}>{tr('studio.flag.book')}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work">
+  <div class="tex" aria-hidden="true"></div>
+  <div class="cols" aria-hidden="true"></div>
+  <div class="shell inner">
+    <p class="sec-head"><span>{tr('studio.work')}</span></p>
+    <div class="w-grid">
+      {studioWork.map((w) => {
+        const Tag = w.href ? 'a' : 'article';
+        const linkProps = w.href ? { href: w.href, target: '_blank', rel: 'noopener' } : {};
+        return (
+          <Tag class:list={['w-card', 'wide', { 'has-img': !!w.image, 'has-figs': !!w.figures }]} {...linkProps}>
+            {w.image && <img class="w-img" src={w.image} alt={w.alt ?? ''} loading="lazy" decoding="async" />}
+            {w.bg && <img class="w-bg" src={w.bg} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
+            <svg class="w-mark" viewBox="-52 -52 104 104" aria-hidden="true"><path d={STAR} fill="none" stroke="currentColor" stroke-width=".7" vector-effect="non-scaling-stroke"></path></svg>
+            {w.figures && (
+              <div class="w-figs">{w.figures.map((f, i) => <div class:list={['w-fig', { lead: i === 0 }]}><span class="n">{f.n}</span><span class="l">{f.l}</span></div>)}</div>
+            )}
+            {w.marks && <div class="w-marks" aria-hidden="true">{w.marks.map((m) => <img src={m} alt="" loading="lazy" decoding="async" />)}</div>}
+            <span class="tag">{w.tag}{w.href && <span class="ext" aria-hidden="true"> ↗</span>}</span>
+            <h3>{w.title}</h3>
+            {w.stat && <p class="stat">{w.stat}</p>}
+          </Tag>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<section class="closer">
+  <div class="tex" aria-hidden="true"></div>
+  <div class="shell inner">
+    <div>
+      <p class="story">{tr('studio.cta.p')}</p>
+      <p class="big">{tr('studio.cta.h')}</p>
+      <a class="btn" href={`${root}contact/?service=${encodeURIComponent('Photography,Event coverage,Film / long-form')}`}>{tr('studio.cta.btn')}</a>
+    </div>
+  </div>
+</section>

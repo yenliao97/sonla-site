@@ -575,3 +575,31 @@ html.menu-open{overflow:hidden}
 .done-p{margin:0;font-size:1.05rem;color:var(--ink-86)}
 html[lang="zh-Hant"] .done-h{font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600;letter-spacing:.02em}
 
+/* ---------- studio ---------- */
+.d-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,24px)}
+@media (max-width:900px){.d-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.d-grid{grid-template-columns:1fr}}
+.d-card{position:relative;display:flex;flex-direction:column;gap:10px;color:inherit;
+  background:rgba(255,255,255,.58);border:1px solid rgba(36,45,81,.09);border-top:1px solid var(--gold);
+  padding:clamp(18px,2vw,26px) clamp(18px,1.9vw,24px) clamp(22px,2.2vw,30px);
+  transition:background-color .35s ease,transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s ease}
+.d-card:hover{background:rgba(255,255,255,.92);transform:translateY(-3px);box-shadow:0 18px 40px rgba(36,45,81,.08)}
+.d-card h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.25rem,1.8vw,1.7rem);letter-spacing:-.01em;line-height:1.2}
+html[lang="zh-Hant"] .d-card h3{font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600;letter-spacing:.02em}
+.d-card p{margin:0;font-size:.97rem;line-height:1.7;color:var(--ink-86)}
+.d-card ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.d-card li{display:flex;gap:10px;align-items:baseline;font-family:var(--util);font-size:.88rem;color:var(--ink-86)}
+.d-card li::before{content:"";width:5px;height:5px;flex:0 0 auto;background:var(--gold);transform:rotate(45deg)}
+.d-go{position:absolute;right:18px;bottom:16px;font-family:var(--util);color:var(--gold-ink);
+  transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+.d-card:hover .d-go{transform:translateX(4px)}
+.flagship{position:relative;background:var(--ink);color:var(--pearl);overflow:hidden;padding-block:clamp(64px,8vw,130px)}
+.fl-grid{position:relative;z-index:1;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,96px);align-items:center}
+@media (max-width:860px){.fl-grid{grid-template-columns:1fr}.fl-poster{max-width:420px}}
+.fl-poster{margin:0;border:1px solid var(--gold-26);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.fl-poster img{display:block;width:100%;height:auto}
+.flagship .sec-head{color:var(--gold)}
+.flagship h2{margin:0 0 14px;font-family:var(--display);font-weight:400;font-size:clamp(2rem,4vw,3.6rem);line-height:1.05;letter-spacing:-.02em}
+html[lang="zh-Hant"] .flagship h2{font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600;letter-spacing:.02em}
+.flagship .acts{margin-top:clamp(22px,3vw,34px)}
+
