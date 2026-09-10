@@ -21,7 +21,7 @@ export default defineConfig({
     { name: 'Bodoni Moda', cssVariable: '--font-bodoni', provider: google,
       weights: [400, 500, 700], styles: ['normal', 'italic'], subsets: ['latin'] },
     { name: 'Jost', cssVariable: '--font-jost', provider: google,
-      weights: [200, 300, 400, 500], styles: ['normal'], subsets: ['latin'] },
+      weights: [400, 500], styles: ['normal'], subsets: ['latin'] },
   ],
   vite: { plugins: [tailwindcss()] },
 });

@@ -1,19 +1,19 @@
 ---
-import { localePaths, t, type Locale } from '../i18n/ui';
+import { localePaths, localeRoot, t, type Locale } from '../i18n/ui';
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const tr = t(locale);
 const paths = localePaths(Astro.url.pathname);
-const home = paths[locale];
+const home = localeRoot(locale);
 ---
 <header class="shell nav rise d1">
   <a class="mark" href={home} aria-label="Sonla Marketing">
     <img src="/brand/logo-white.png" alt="Sonla Marketing" width="720" height="230" />
   </a>
   <nav class="nav-links">
-    <a href="#work">{tr('nav.work')}</a>
-    <a href="#services">{tr('nav.services')}</a>
-    <a href="#about">{tr('nav.about')}</a>
-    <a href="#contact">{tr('nav.contact')}</a>
+    <a href={`${home}#work`}>{tr('nav.work')}</a>
+    <a href={`${home}#services`}>{tr('nav.services')}</a>
+    <a href={`${home}founder/`}>{tr('nav.about')}</a>
+    <a href={`${home}#contact`}>{tr('nav.contact')}</a>
   </nav>
   <div class="nav-right">
     <div class="lang" role="group" aria-label={tr('nav.lang')}>
@@ -21,6 +21,6 @@ const home = paths[locale];
       <span class="sep" aria-hidden="true">/</span>
       <a href={paths.zh} aria-current={locale === 'zh' ? 'page' : undefined} lang="zh-Hant">中</a>
     </div>
-    <a class="nav-cta" href="#contact">{tr('cta.start')}</a>
+    <a class="nav-cta" href={`${home}#contact`}>{tr('cta.start')}</a>
   </div>
 </header>

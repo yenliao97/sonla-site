@@ -50,8 +50,11 @@ export const ui = {
       'Sonla was founded by Yen Liao, a digital marketing and brand strategist with a background in sociology. Yen pairs rigorous social-science research training with marketing and commercial judgement, and has planned brands across industries.',
     'founder.p2':
       'The philosophy is simple: understand what the client actually needs and what the market will actually reward. Small business or large brand, every plan is tailored, and every dollar is expected to show up in a result.',
-    'founder.now': 'Current',
-    'founder.past': 'Previously',
+    'founder.track': 'Track record',
+    'founder.more': 'Full profile',
+    'meta.founder.title': 'Yen Liao — Founder, Sonla Marketing',
+    'meta.founder.description':
+      'Yen Liao is the founder and lead strategist of Sonla Marketing in Vancouver: brand strategist, filmmaker, Communication Officer of Mensa International.',
     'foot.copy': '© 2026 Sonla Marketing Ltd.',
   },
   zh: {
@@ -96,8 +99,11 @@ export const ui = {
       'Sonla Marketing 的創辦人 Yen Liao 是一名具有社會學背景的數位行銷與品牌策略專家。社會科學扎實的研究訓練，配合行銷學養成的策劃能力和市場商業的敏感度，讓 Yen 在品牌規劃與策略上累積了跨產業的經驗。',
     'founder.p2':
       'Yen 的行銷理念很簡單：先理解客戶真正需要什麼、市場真正會回報什麼。無論是中小企業還是大型品牌，每一份計畫都量身訂做，每一分投入都要看得到成效。',
-    'founder.now': '現任',
-    'founder.past': '曾任',
+    'founder.track': '經歷',
+    'founder.more': '完整介紹',
+    'meta.founder.title': 'Yen Liao — Sonla Marketing 創辦人',
+    'meta.founder.description':
+      'Yen Liao 是溫哥華 Sonla Marketing 的創辦人與首席策略：品牌策略、影像創作，Mensa International 的 Communication Officer。',
     'foot.copy': '© 2026 Sonla Marketing Ltd.',
   },
 } as const;
@@ -165,25 +171,30 @@ export const work: Record<Locale, Work[]> = {
 // Client names. The section renders only when this has entries.
 export const clients: string[] = [];
 
-// Founder credentials. Tense matters: the `when` label is what the site shows.
-// AMA = 2023. Mensa = current. EntrepreneurGiveBack = past (no longer running).
+// Founder credentials, newest first. `when` is shown as written; an en dash
+// after a year means ongoing. Facts confirmed by Yen 2026-09-09:
+// film award 2026 · Mensa since 2024 (still) · EGB 2024 (ended) · AMA 2023, North America.
 export type Credential = { when: string; what: string; detail: string };
 export const credentials: Record<Locale, Credential[]> = {
   en: [
-    { when: '2023', what: 'American Marketing Association case competition',
-      detail: 'Second place worldwide for an integrated marketing plan for The Wall Street Journal, ahead of Ivy League teams.' },
-    { when: 'now', what: 'Mensa International',
-      detail: 'Communication Officer, leading communications for national groups in more than 90 countries.' },
-    { when: 'past', what: 'EntrepreneurGiveBack Movement',
+    { when: '2026', what: 'Vancouver Taiwanese Film Festival',
+      detail: 'Top three in the short film competition, for a documentary Yen filmed.' },
+    { when: '2024–', what: 'Mensa International · Mensa Vancouver',
+      detail: 'Communication Officer of Mensa International, leading communications across national groups in more than 90 countries. Vice President of Mensa Vancouver.' },
+    { when: '2024', what: 'EntrepreneurGiveBack Movement',
       detail: 'Led the movement for a nonprofit, with measurable results and lasting social impact.' },
+    { when: '2023', what: 'American Marketing Association collegiate case competition',
+      detail: 'Second place in North America for an integrated marketing plan for The Wall Street Journal, ahead of Ivy League teams.' },
   ],
   zh: [
-    { when: '2023', what: '全美行銷協會（AMA）年度行銷企劃競賽',
-      detail: '為《華爾街日報》規劃完整 IMC 計畫，擊敗常春藤等頂尖大學，獲全球第二名。' },
-    { when: 'now', what: 'Mensa International',
-      detail: '擔任 Communication Officer，領導超過 90 個國家在地組織的國際溝通。' },
-    { when: 'past', what: 'EntrepreneurGiveBack Movement',
+    { when: '2026', what: 'Vancouver Taiwanese Film Festival',
+      detail: '短片競賽前三名，紀錄片由 Yen 親自拍攝。' },
+    { when: '2024–', what: 'Mensa International・Mensa Vancouver',
+      detail: 'Mensa International 的 Communication Officer，領導超過 90 個國家在地組織的國際溝通；同時擔任 Mensa Vancouver 副會長。' },
+    { when: '2024', what: 'EntrepreneurGiveBack Movement',
       detail: '為非營利組織主導這項運動，取得顯著成果並留下正面的社會影響。' },
+    { when: '2023', what: '全美行銷協會（AMA）大學行銷企劃競賽',
+      detail: '為《華爾街日報》規劃整合行銷計畫，獲北美第二名，擊敗常春藤名校。' },
   ],
 };
 
@@ -202,6 +213,11 @@ export const metrics: Record<Locale, { h: string; p: string }[]> = {
     { h: '廣告投報率', p: '每一塊錢送出去，回來多少。' },
   ],
 };
+
+// The root of a language: '/' for English, '/zh/' for Chinese.
+export function localeRoot(locale: Locale) {
+  return getRelativeLocaleUrl(locale, '');
+}
 
 // Given the current pathname, the same page in each language.
 export function localePaths(pathname: string) {

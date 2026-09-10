@@ -14,6 +14,7 @@
   --pearl:#F4F2EC;
   --pearl-70:rgba(244,242,236,.70);
   --pearl-45:rgba(244,242,236,.45);
+  --pearl-82:rgba(244,242,236,.82);
   --gold-26:rgba(210,154,85,.26);
   --gold-ink:#B27F3C;          /* gold for text on pearl: same hue, enough contrast */
   --ink-86:rgba(36,45,81,.86);
@@ -74,10 +75,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mark img{height:clamp(26px,2.6vw,34px);width:auto;display:block}
 .nav-links{
   display:flex;gap:clamp(18px,2.4vw,36px);margin-inline-start:auto;
-  font-family:var(--util);font-size:.8rem;font-weight:300;
+  font-family:var(--util);font-size:.8rem;font-weight:400;
   letter-spacing:.2em;text-transform:uppercase;
 }
-.nav-links a{color:var(--pearl-70);transition:color .3s ease;position:relative;padding-bottom:4px}
+.nav-links a{color:var(--pearl-82);transition:color .3s ease;position:relative;padding-bottom:4px}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
   background:var(--gold);transform:scaleX(0);transform-origin:left;
   transition:transform .4s cubic-bezier(.2,.7,.3,1)}
@@ -105,7 +106,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:1000px){.hero-in{max-width:100%}}
 
 .eyebrow{
-  font-family:var(--util);font-size:.78rem;font-weight:300;
+  font-family:var(--util);font-size:.78rem;font-weight:400;
   letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
   display:flex;align-items:center;gap:16px;margin:0 0 clamp(22px,3vw,34px);
 }
@@ -138,7 +139,7 @@ h1 .it{font-style:italic;font-weight:500}
 .lede{
   margin:clamp(22px,2.8vw,34px) 0 0;max-width:47ch;
   font-family:var(--body);font-size:clamp(1rem,1.16vw,1.14rem);
-  font-weight:300;line-height:1.78;letter-spacing:.004em;color:var(--pearl-70);
+  font-weight:400;line-height:1.78;letter-spacing:.004em;color:var(--pearl-82);
 }
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(18px,2.6vw,34px);margin-top:clamp(24px,3vw,38px)}
 .btn{
@@ -150,8 +151,8 @@ h1 .it{font-style:italic;font-weight:500}
 }
 .btn:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(210,154,85,.3)}
 .link{
-  font-family:var(--util);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--pearl-70);padding-bottom:5px;position:relative;transition:color .3s ease;
+  font-family:var(--util);font-size:.82rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--pearl-82);padding-bottom:5px;position:relative;transition:color .3s ease;
 }
 .link::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
   background:var(--gold);transform:scaleX(0);transform-origin:left;
@@ -161,7 +162,7 @@ h1 .it{font-style:italic;font-weight:500}
 
 .slogan{
   margin:0;text-align:right;flex:0 0 auto;
-  font-family:var(--util);font-weight:300;font-size:clamp(.64rem,.78vw,.76rem);
+  font-family:var(--util);font-weight:400;font-size:clamp(.66rem,.8vw,.78rem);
   letter-spacing:.28em;text-transform:uppercase;color:var(--gold);line-height:2.4;
 }
 /* the strip that makes the first screen say "marketing" out loud */
@@ -173,8 +174,8 @@ h1 .it{font-style:italic;font-weight:500}
 }
 .svc{
   display:flex;flex-wrap:wrap;align-items:center;gap:clamp(7px,1vw,13px);
-  margin:0;font-family:var(--util);font-size:clamp(.58rem,.7vw,.7rem);
-  font-weight:300;letter-spacing:.14em;text-transform:uppercase;color:var(--pearl-70);
+  margin:0;font-family:var(--util);font-size:clamp(.62rem,.74vw,.74rem);
+  font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--pearl-82);
 }
 .svc i{width:4px;height:4px;flex:0 0 auto;background:var(--gold);transform:rotate(45deg)}
 @media (max-width:1000px){.stage-foot .slogan{display:none}}
@@ -273,33 +274,40 @@ html[lang="zh-Hant"] .w-card h3{font-family:"Noto Serif TC","PingFang TC",serif;
 .c-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,48px);
   font-family:var(--display);font-size:clamp(1.1rem,1.6vw,1.5rem);color:var(--ink-70)}
 
-/* ---------- founder (navy) ---------- */
+/* ---------- founder (navy): home teaser and the standalone page ---------- */
 .founder{position:relative;background:var(--ink);color:var(--pearl);overflow:hidden;
   padding-block:clamp(64px,8vw,130px)}
-.f-grid{position:relative;z-index:1;display:grid;grid-template-columns:.85fr 1.15fr;
-  gap:clamp(30px,6vw,96px);align-items:center}
-@media (max-width:860px){.f-grid{grid-template-columns:1fr}.f-frame{max-width:380px}}
-.f-frame{aspect-ratio:4/5;position:relative;display:grid;place-items:center;
-  border:1px solid var(--gold-26);
-  background:radial-gradient(70% 60% at 50% 40%,rgba(210,154,85,.12),transparent 70%)}
-.f-frame img{width:46%;height:auto;opacity:.9}
+.f-wrap{position:relative;z-index:1}
+.f-grid2{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,96px);align-items:start}
+@media (max-width:860px){.f-grid2{grid-template-columns:1fr}}
 .founder .sec-head{color:var(--gold)}
-.founder h2{margin:0;font-family:var(--display);font-weight:400;
+.founder h2,.page-hero h1{margin:0;font-family:var(--display);font-weight:400;
   font-size:clamp(2rem,4vw,3.6rem);line-height:1.05;letter-spacing:-.02em}
-html[lang="zh-Hant"] .founder h2{font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600;letter-spacing:.02em}
+.page-hero h1{font-size:clamp(2.4rem,5vw,4.6rem)}
+html[lang="zh-Hant"] .founder h2,html[lang="zh-Hant"] .page-hero h1{
+  font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600;letter-spacing:.02em}
 .f-role{margin:10px 0 clamp(18px,2.4vw,28px);font-family:var(--util);font-size:.78rem;font-weight:400;
   letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-.f-p{margin:0 0 14px;max-width:52ch;font-size:clamp(.98rem,1.1vw,1.08rem);font-weight:300;line-height:1.78;color:var(--pearl-70)}
-html[lang="zh-Hant"] .f-p{max-width:36ch;line-height:1.95;font-weight:400}
-.creds{list-style:none;margin:clamp(22px,3vw,34px) 0 0;padding:0;border-top:1px solid var(--gold-26)}
+.f-p{margin:0 0 14px;max-width:52ch;font-size:clamp(1rem,1.1vw,1.08rem);font-weight:400;line-height:1.78;color:var(--pearl-82)}
+html[lang="zh-Hant"] .f-p{max-width:36ch;line-height:1.95}
+.f-copy .link{display:inline-block;margin-top:10px}
+.creds{list-style:none;margin:0;padding:0;border-top:1px solid var(--gold-26)}
 .creds li{display:grid;grid-template-columns:6rem 1fr;gap:16px;padding:14px 0;
   border-bottom:1px solid rgba(244,242,236,.12)}
-.creds .when{font-family:var(--util);font-size:.7rem;font-weight:500;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--gold);padding-top:.4em}
+.creds .when{font-family:var(--util);font-size:.72rem;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold);padding-top:.4em;font-variant-numeric:tabular-nums}
 .creds .what{margin:0 0 4px;font-family:var(--display);font-weight:400;font-size:clamp(1.05rem,1.4vw,1.3rem)}
 html[lang="zh-Hant"] .creds .what{font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600}
-.creds .detail{margin:0;font-size:.93rem;line-height:1.65;color:var(--pearl-70);font-weight:300}
-html[lang="zh-Hant"] .creds .detail{font-weight:400}
+.creds .detail{margin:0;font-size:.95rem;line-height:1.65;color:var(--pearl-82);font-weight:400}
+.creds--lg li{padding:clamp(18px,2.2vw,26px) 0;grid-template-columns:7rem 1fr}
+.creds--lg .what{font-size:clamp(1.2rem,1.8vw,1.7rem)}
+.creds--lg .detail{font-size:1rem;max-width:64ch}
+/* standalone page: a quieter navy stage without the canvas, then the record */
+.stage--page{min-height:auto}
+.page-hero{padding-block:clamp(36px,5vw,84px) clamp(48px,6vw,96px)}
+.page-lede{margin-top:clamp(20px,2.6vw,32px);max-width:60ch}
+.founder--page{padding-top:clamp(40px,5vw,72px)}
+.f-sign{display:block;width:clamp(90px,10vw,130px);height:auto;opacity:.55;margin:clamp(40px,5vw,72px) 0 0 auto}
 @media (max-width:560px){.creds li{grid-template-columns:1fr;gap:4px}}
 .m-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.6vw,40px)}
 @media (max-width:940px){.m-grid{grid-template-columns:repeat(2,1fr)}}
@@ -369,7 +377,7 @@ html[lang="zh-Hant"] .flip-in .it{font-style:normal;font-weight:600}
 .foot{background:var(--ink-900);color:var(--pearl-45);
   padding-block:clamp(20px,2.4vw,30px);border-top:1px solid rgba(210,154,85,.18)}
 .foot .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;
-  font-family:var(--util);font-size:.7rem;font-weight:300;letter-spacing:.16em;text-transform:uppercase}
+  font-family:var(--util);font-size:.72rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase}
 .foot .brand{color:var(--gold)}
 html[lang="zh-Hant"] .closer .big{font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;
   font-size:clamp(1.5rem,3.4vw,2.9rem);line-height:1.4;letter-spacing:.02em;max-width:17ch}
