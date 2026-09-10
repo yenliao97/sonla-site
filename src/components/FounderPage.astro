@@ -1,11 +1,10 @@
 ---
 // The shareable profile. Add sections here as Yen supplies them.
 import Nav from './Nav.astro';
-import { credentials, education, t, type Locale } from '../i18n/ui';
+import { credentials, t, type Locale } from '../i18n/ui';
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const tr = t(locale);
 const creds = credentials[locale];
-const edu = education[locale];
 ---
 <div class="stage stage--page">
   <div class="tex dark" aria-hidden="true"></div>
@@ -32,20 +31,6 @@ const edu = education[locale];
         </li>
       ))}
     </ul>
-    <div class="f-two">
-      <div>
-        <p class="sec-head"><span>{tr('founder.edu')}</span></p>
-        <ul class="creds">
-          {edu.map((e) => (
-            <li><span class="when">{e.when}</span><div><p class="what">{e.what}</p><p class="detail">{e.detail}</p></div></li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <p class="sec-head"><span>{tr('founder.langs')}</span></p>
-        <p class="f-langs">{tr('founder.langs.value')}</p>
-      </div>
-    </div>
     <img class="f-sign" src="/brand/monogram-gold.png" alt="" width="180" height="230" aria-hidden="true" />
   </div>
 </section>

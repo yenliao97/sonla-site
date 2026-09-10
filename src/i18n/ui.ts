@@ -52,9 +52,6 @@ export const ui = {
     'founder.p2':
       'The philosophy is simple: understand what the client actually needs and what the market will actually reward. Small business or large brand, every plan is tailored, and every dollar is expected to show up in a result.',
     'founder.track': 'Track record',
-    'founder.edu': 'Education',
-    'founder.langs': 'Languages',
-    'founder.langs.value': 'English · Mandarin · Taiwanese',
     'founder.more': 'Full profile',
     'meta.founder.title': 'Yen Liao — Founder, Sonla Marketing',
     'meta.founder.description':
@@ -131,9 +128,6 @@ export const ui = {
     'founder.p2':
       'Yen 的行銷理念很簡單：先理解客戶真正需要什麼、市場真正會回報什麼。無論是中小企業還是大型品牌，每一份計畫都量身訂做，每一分投入都要看得到成效。',
     'founder.track': '經歷',
-    'founder.edu': '學歷',
-    'founder.langs': '語言',
-    'founder.langs.value': '英文・華語・台語',
     'founder.more': '完整介紹',
     'meta.founder.title': 'Yen Liao — Sonla Marketing 創辦人',
     'meta.founder.description':
@@ -281,82 +275,6 @@ export const metrics: Record<Locale, { h: string; p: string }[]> = {
 export function localeRoot(locale: Locale) {
   return getRelativeLocaleUrl(locale, '');
 }
-
-// Education, from the resume (2026-09-09).
-export const education: Record<Locale, { when: string; what: string; detail: string }[]> = {
-  en: [
-    { when: '2022–24', what: 'British Columbia Institute of Technology',
-      detail: 'Diploma, Digital Marketing and Branding Strategy. Peer tutor.' },
-    { when: '2017–21', what: 'Fu Jen Catholic University, Taipei',
-      detail: 'Bachelor of Arts, Sociology. President of the department student association; college representative for 2,000 students.' },
-  ],
-  zh: [
-    { when: '2022–24', what: '英屬哥倫比亞理工學院（BCIT）',
-      detail: '數位行銷與品牌策略文憑。校內同儕輔導員。' },
-    { when: '2017–21', what: '輔仁大學',
-      detail: '社會學學士。社會學系學會會長；學院代表，服務六系兩千名學生。' },
-  ],
-};
-
-// The brief form's options. `value` is what the email and Notion row carry,
-// in English, so Yen reads one vocabulary whichever language the client wrote in.
-export type Option = { value: string; label: string };
-export const needs: Record<Locale, Option[]> = {
-  en: [
-    { value: 'Brand strategy', label: 'Brand strategy' },
-    { value: 'Integrated marketing', label: 'Integrated marketing' },
-    { value: 'Website', label: 'Website' },
-    { value: 'Video production', label: 'Video production' },
-    { value: 'Graphic design', label: 'Graphic design' },
-    { value: 'Social media', label: 'Social media' },
-    { value: 'Photography', label: 'Photography' },
-    { value: 'Event coverage', label: 'Event photo & video' },
-    { value: 'Film / long-form', label: 'Film & long-form production' },
-    { value: 'Event management', label: 'Event management' },
-  ],
-  zh: [
-    { value: 'Brand strategy', label: '品牌策略' },
-    { value: 'Integrated marketing', label: '整合行銷' },
-    { value: 'Website', label: '網站' },
-    { value: 'Video production', label: '影像製作' },
-    { value: 'Graphic design', label: '平面設計' },
-    { value: 'Social media', label: '社群經營' },
-    { value: 'Photography', label: '攝影' },
-    { value: 'Event coverage', label: '活動攝影與錄影' },
-    { value: 'Film / long-form', label: 'Film 與長片製作' },
-    { value: 'Event management', label: '活動企劃與執行' },
-  ],
-};
-export const budgets: Record<Locale, Option[]> = {
-  en: [
-    { value: 'Under CA$5k', label: 'Under CA$5k' },
-    { value: 'CA$5k–15k', label: 'CA$5k–15k' },
-    { value: 'CA$15k–50k', label: 'CA$15k–50k' },
-    { value: 'CA$50k+', label: 'CA$50k+' },
-    { value: 'Not sure yet', label: 'Not sure yet' },
-  ],
-  zh: [
-    { value: 'Under CA$5k', label: '加幣 5 千以下' },
-    { value: 'CA$5k–15k', label: '加幣 5 千到 1 萬 5' },
-    { value: 'CA$15k–50k', label: '加幣 1 萬 5 到 5 萬' },
-    { value: 'CA$50k+', label: '加幣 5 萬以上' },
-    { value: 'Not sure yet', label: '還不確定' },
-  ],
-};
-export const timelines: Record<Locale, Option[]> = {
-  en: [
-    { value: 'As soon as possible', label: 'As soon as possible' },
-    { value: 'This quarter', label: 'This quarter' },
-    { value: 'This year', label: 'This year' },
-    { value: 'Just exploring', label: 'Just exploring' },
-  ],
-  zh: [
-    { value: 'As soon as possible', label: '越快越好' },
-    { value: 'This quarter', label: '這一季' },
-    { value: 'This year', label: '今年內' },
-    { value: 'Just exploring', label: '先了解看看' },
-  ],
-};
 
 // Given the current pathname, the same page in each language.
 export function localePaths(pathname: string) {

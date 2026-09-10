@@ -314,9 +314,6 @@ html[lang="zh-Hant"] .creds .what{font-family:"Noto Serif TC","PingFang TC",seri
 .page-hero{padding-block:clamp(36px,5vw,84px) clamp(48px,6vw,96px)}
 .page-lede{margin-top:clamp(20px,2.6vw,32px);max-width:60ch}
 .founder--page{padding-top:clamp(40px,5vw,72px)}
-.f-two{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(30px,6vw,96px);margin-top:clamp(48px,6vw,88px)}
-@media (max-width:860px){.f-two{grid-template-columns:1fr}}
-.f-langs{margin:0;font-family:var(--display);font-size:clamp(1.3rem,2vw,1.9rem);color:var(--pearl)}
 .f-sign{display:block;width:clamp(90px,10vw,130px);height:auto;opacity:.55;margin:clamp(40px,5vw,72px) 0 0 auto}
 @media (max-width:560px){.creds li{grid-template-columns:1fr;gap:4px}}
 .m-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.6vw,40px)}
