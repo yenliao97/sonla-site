@@ -82,6 +82,18 @@ export const ui = {
     'f.email.invalid': 'That email does not look right.',
     'meta.contact.title': 'Start a project — Sonla Marketing',
     'meta.contact.description': 'Send Sonla Marketing a short brief: what you need, budget, timeline. We reply within two business days.',
+    'about.eyebrow': 'About Sonla',
+    'about.h1': 'A marketing studio with a Taiwanese name and a Vancouver address.',
+    'about.p1':
+      'Sonla Marketing Ltd. is a marketing studio driven by passion and creativity. The name is Taiwanese: sonla, “hell yeah”, the sound a client makes when the results come in. That is the partner we set out to be, the one that stays with a brand until it stands out.',
+    'about.p2':
+      'Every brand has its own character and its own potential. We find it through research and a precise read of the audience, then turn it into a plan that ships and a budget that comes back as results. Strategy, web, design, video, media and social under one roof, so nothing is lost between the plan and the execution.',
+    'about.mission.h': 'Mission',
+    'about.mission': 'To be the partner a business trusts most while it grows: full-service, accountable for the execution, so the client can stay on their own business.',
+    'about.vision.h': 'Vision',
+    'about.vision': 'To draw the future together with our clients and build success that lasts, as the partner that helps a brand reach what it set out to be.',
+    'meta.about.title': 'About — Sonla Marketing',
+    'meta.about.description': 'Sonla is Taiwanese for “hell yeah”. A Vancouver marketing studio for brand strategy, web, design, video, media and social, and the founder behind it.',
     'foot.copy': '© 2026 Sonla Marketing Ltd.',
   },
   zh: {
@@ -158,6 +170,18 @@ export const ui = {
     'f.email.invalid': '這個 email 看起來不對。',
     'meta.contact.title': '開始合作 — Sonla Marketing',
     'meta.contact.description': '給 Sonla Marketing 一份簡短的需求：要做什麼、預算、時程。我們兩個工作天內回覆。',
+    'about.eyebrow': '關於 Sonla',
+    'about.h1': '一間行銷事務所，名字是台語，地址在溫哥華。',
+    'about.p1':
+      'Sonla Marketing Ltd. 是一間充滿熱情與創意的行銷事務所。名字來自台語的「爽啦」，是客戶看到成果時發出的那一聲。我們想成為的就是那樣的夥伴：陪著一個品牌，直到它在市場中脫穎而出。',
+    'about.p2':
+      '每一個品牌都有自己的特質與潛力。我們透過研究與精準的受眾分析找到它，再把它變成真的會交付的計畫，讓每一分預算都轉化為成果。策略、網站、設計、影像、廣告與社群一站到底，計畫與執行之間不會有東西掉在地上。',
+    'about.mission.h': '使命',
+    'about.mission': '成為企業成長過程中最值得信賴的夥伴：全方位、對執行負責，讓客戶可以專注在自己的本業。',
+    'about.vision.h': '願景',
+    'about.vision': '與客戶共同描繪未來的藍圖，創造長期的成功與價值，成為幫助品牌實現願景的最佳夥伴。',
+    'meta.about.title': '關於 — Sonla Marketing',
+    'meta.about.description': 'Sonla 來自台語的「爽啦」。溫哥華的行銷事務所：品牌策略、網站、設計、影像、廣告與社群，以及背後的創辦人。',
     'foot.copy': '© 2026 Sonla Marketing Ltd.',
   },
 } as const;
@@ -212,42 +236,45 @@ export const services: Record<Locale, string[]> = {
 export type Work = {
   title: string; tag: string; stat?: string; image?: string; alt?: string; href?: string;
   figures?: { n: string; l: string }[]; // a typographic data card instead of an image
+  marks?: string[];                      // small logos shown on a figures card
   wide?: boolean;                        // first row: two wide cards, then three
 };
 export const work: Record<Locale, Work[]> = {
   en: [
     { title: 'Sin-Thuân · Carrying the Torch', tag: 'Documentary · produced by Sonla', wide: true,
-      stat: 'Top three, VTFS Short Film Contest 2026. For the Greater Vancouver Taiwanese-Canadian Association.',
+      stat: 'Audience Choice Award, VTFS Short Film Contest 2026. For the Greater Vancouver Taiwanese-Canadian Association.',
       image: '/work/sin-thuan/poster-900.jpg', alt: 'Sin-Thuân film poster: portraits of Taiwanese-Canadian elders above the title in gold calligraphy' },
-    { title: 'Photography', tag: 'Cars · sport · events · studio', wide: true,
-      stat: 'Four disciplines, one eye. Commissions for brands, teams and events.',
-      image: '/work/photography/grid-1800.jpg', alt: 'Four photographs in a grid: a white Mercedes G-Class, a basketball tip-off, a team huddle, a training drill' },
-    { title: 'Ontario Counterattack', tag: 'YouTube · end-to-end production',
-      stat: 'Monetized in two weeks. Four million views in six months.',
-      figures: [{ n: '1.04M', l: 'views · last 28 days' }, { n: '61.6K', l: 'hours watched' }, { n: '+3.6K', l: 'subscribers' }] },
-    { title: 'Taiwan Frogcast', tag: 'Website · bilingual · nonprofit media', href: 'https://www.twfrogcast.org/',
+    { title: 'Taiwan Frogcast', tag: 'Website · bilingual · nonprofit media', wide: true, href: 'https://www.twfrogcast.org/',
       stat: 'Designed and built: hand-drawn explainers, sourced articles, English and Chinese.',
       image: '/work/twfrogcast/home-1800.jpg', alt: 'The Taiwan Frogcast homepage: a row of hand-drawn frog characters under the headline Taiwan, in our own words' },
+    { title: 'Ontario Counterattack', tag: 'YouTube · end-to-end production',
+      stat: 'Monetized in two weeks. Five million views in six months.',
+      figures: [{ n: '5M', l: 'views · six months' }, { n: '36K', l: 'subscribers' }, { n: '400K', l: 'watch hours' }],
+      marks: ['/brand/clients/ontario-counterattack.png', '/brand/youtube.svg'] },
+    { title: 'Photography', tag: 'Cars · sport · events · studio',
+      stat: 'Four disciplines, one eye. Commissions for brands, teams and events.',
+      image: '/work/photography/grid-1800.jpg', alt: 'Four photographs in a grid: a white Mercedes G-Class, a basketball tip-off, a training drill, a studio set with softboxes' },
     { title: 'Sin-Thuân · the yearbook', tag: 'Editorial design · 92 pages',
       stat: 'Fifty years of the Association, told by the people who were there.',
-      image: '/work/sin-thuan/page-23.jpg', alt: 'A page of the Sin-Thuân yearbook: a portrait beside a large gold numeral on black' },
+      image: '/work/sin-thuan/page-23-shot.jpg', alt: 'A page of the Sin-Thuân yearbook: a portrait beside a large gold numeral on black' },
   ],
   zh: [
     { title: '薪傳 Sin-Thuân', tag: '紀錄片・Sonla 製片', wide: true,
-      stat: 'VTFS 短片競賽 2026 前三名。為大溫哥華台灣同鄉會製作。',
+      stat: 'VTFS 短片競賽 2026 觀眾票選獎。為大溫哥華台灣同鄉會製作。',
       image: '/work/sin-thuan/poster-900.jpg', alt: '《薪傳》海報：台裔加拿大長輩群像，金色書法標題' },
-    { title: '攝影', tag: '汽車・運動・活動・棚拍', wide: true,
-      stat: '四種題材，同一雙眼睛。接品牌、球隊與活動的委託。',
-      image: '/work/photography/grid-1800.jpg', alt: '四格照片：白色賓士 G-Class、籃球跳球、球隊集氣、訓練排練' },
-    { title: '翁達瑞的逆襲', tag: 'YouTube・全權製作',
-      stat: '兩週達成 YPP 營利資格，半年累積四百萬觀看。',
-      figures: [{ n: '1.04M', l: '近 28 天觀看' }, { n: '61.6K', l: '觀看小時' }, { n: '+3.6K', l: '訂閱' }] },
-    { title: 'Taiwan Frogcast', tag: '網站・雙語・非營利媒體', href: 'https://www.twfrogcast.org/',
+    { title: 'Taiwan Frogcast', tag: '網站・雙語・非營利媒體', wide: true, href: 'https://www.twfrogcast.org/',
       stat: '設計與建置：手繪解說影片、有出處的文章，中英雙語。',
       image: '/work/twfrogcast/home-1800.jpg', alt: 'Taiwan Frogcast 首頁：一排手繪青蛙角色，標題 Taiwan, in our own words' },
+    { title: '翁達瑞的逆襲', tag: 'YouTube・全權製作',
+      stat: '兩週達成 YPP 營利資格，半年累積五百萬觀看。',
+      figures: [{ n: '5M', l: '六個月觀看' }, { n: '36K', l: '訂閱' }, { n: '400K', l: '觀看小時' }],
+      marks: ['/brand/clients/ontario-counterattack.png', '/brand/youtube.svg'] },
+    { title: '攝影', tag: '汽車・運動・活動・棚拍',
+      stat: '四種題材，同一雙眼睛。接品牌、球隊與活動的委託。',
+      image: '/work/photography/grid-1800.jpg', alt: '四格照片：白色賓士 G-Class、籃球跳球、訓練排練、棚拍現場' },
     { title: '薪傳・紀念年刊', tag: '刊物排版・92 頁',
       stat: '同鄉會五十年，由親歷的人來說。',
-      image: '/work/sin-thuan/page-23.jpg', alt: '《薪傳》年刊內頁，黑金配色，人物肖像與大數字' },
+      image: '/work/sin-thuan/page-23-shot.jpg', alt: '《薪傳》年刊內頁，黑金配色，人物肖像與大數字' },
   ],
 };
 
@@ -261,7 +288,7 @@ export type Credential = { when: string; what: string; detail: string };
 export const credentials: Record<Locale, Credential[]> = {
   en: [
     { when: '2026', what: 'VTFS Short Film Contest',
-      detail: 'Top three, Vancouver Taiwanese Film Society, for Sin-Thuân (薪傳), the documentary Yen produced.' },
+      detail: 'Audience Choice Award, Vancouver Taiwanese Film Society, for Sin-Thuân (薪傳), the documentary Yen produced.' },
     { when: '2025', what: 'Cross-country petition drive',
       detail: 'Organized and led a volunteer petition campaign from Vancouver to Quebec that gathered 2,500 signatures.' },
     { when: '2024–', what: 'Mensa International · Mensa Vancouver',
@@ -273,7 +300,7 @@ export const credentials: Record<Locale, Credential[]> = {
   ],
   zh: [
     { when: '2026', what: 'VTFS 短片競賽',
-      detail: '溫哥華台灣電影協會短片競賽前三名，作品《薪傳》，Yen 擔任製片。' },
+      detail: '溫哥華台灣電影協會短片競賽觀眾票選獎（Audience Choice Award），作品《薪傳》，Yen 擔任製片。' },
     { when: '2025', what: '跨城市連署行動',
       detail: '發起並帶領志工連署，從溫哥華到魁北克，蒐集兩千五百份連署。' },
     { when: '2024–', what: 'Mensa International・Mensa Vancouver',

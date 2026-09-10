@@ -320,10 +320,11 @@ html[lang="zh-Hant"] .w-card h3{font-family:"Noto Serif TC","PingFang TC",serif;
 .f-grid2{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,96px);align-items:start}
 @media (max-width:860px){.f-grid2{grid-template-columns:1fr}}
 .founder .sec-head{color:var(--gold)}
-.founder h2,.page-hero h1{margin:0;font-family:var(--display);font-weight:400;
+.founder h2,.page-hero h1,.page-h1{margin:0;font-family:var(--display);font-weight:400;
   font-size:clamp(2rem,4vw,3.6rem);line-height:1.05;letter-spacing:-.02em}
-.page-hero h1{font-size:clamp(2.4rem,5vw,4.6rem)}
-html[lang="zh-Hant"] .founder h2,html[lang="zh-Hant"] .page-hero h1{
+.page-hero h1,.page-h1{font-size:clamp(2.4rem,5vw,4.6rem)}
+.page-hero h1.page-h1,.about .page-h1{max-width:18ch;text-wrap:balance}
+html[lang="zh-Hant"] .founder h2,html[lang="zh-Hant"] .page-hero h1,html[lang="zh-Hant"] .page-h1{
   font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600;letter-spacing:.02em}
 .f-role{margin:10px 0 clamp(18px,2.4vw,28px);font-family:var(--util);font-size:.78rem;font-weight:400;
   letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
@@ -343,6 +344,19 @@ html[lang="zh-Hant"] .creds .what{font-family:"Noto Serif TC","PingFang TC",seri
 .creds--lg .detail{font-size:1rem;max-width:64ch}
 /* standalone page: a quieter navy stage without the canvas, then the record */
 .stage--page{min-height:auto}
+.stage--navonly{padding-bottom:0}
+.stage--navonly + .stage--page{margin-top:calc(-1 * clamp(18px,2.4vw,30px))}
+/* about: mission and vision on pearl between the company and the founder */
+.creed{position:relative;background:var(--pearl);color:var(--ink);overflow:hidden;padding-block:clamp(48px,6vw,96px)}
+.creed .inner{position:relative;z-index:1}
+.creed-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px)}
+@media (max-width:760px){.creed-grid{grid-template-columns:1fr}}
+.creed-p{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.25rem,1.9vw,1.8rem);line-height:1.4;letter-spacing:-.01em;max-width:30ch;color:var(--ink)}
+html[lang="zh-Hant"] .creed-p{font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600;letter-spacing:.02em;max-width:22ch;line-height:1.6}
+/* logos on the figures card */
+.w-marks{position:relative;z-index:1;display:flex;align-items:center;gap:14px}
+.w-marks img{height:40px;width:auto;border-radius:6px}
+.w-marks img[src$=".svg"]{height:22px;border-radius:0}
 .page-hero{padding-block:clamp(36px,5vw,84px) clamp(48px,6vw,96px)}
 .page-lede{margin-top:clamp(20px,2.6vw,32px);max-width:60ch}
 .page-hero--split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,80px);align-items:center}

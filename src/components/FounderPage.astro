@@ -1,41 +1,6 @@
 ---
-// The shareable profile. Add sections here as Yen supplies them.
 import Nav from './Nav.astro';
-import { credentials, t, type Locale } from '../i18n/ui';
-const locale = (Astro.currentLocale ?? 'en') as Locale;
-const tr = t(locale);
-const creds = credentials[locale];
+import FounderBody from './FounderBody.astro';
 ---
-<div class="stage stage--page">
-  <div class="tex dark" aria-hidden="true"></div>
-  <Nav />
-  <div class="shell page-hero page-hero--split">
-    <div>
-      <p class="sec-head rise d2"><span>{tr('sec.about')}</span></p>
-      <h1 class="rise d3">{tr('founder.name')}</h1>
-      <p class="f-role rise d4">{tr('founder.role')}</p>
-      <div class="page-lede rise d5">
-        <p class="f-p">{tr('founder.p1')}</p>
-        <p class="f-p">{tr('founder.p2')}</p>
-      </div>
-    </div>
-    <figure class="f-card rise d5">
-      <img src="/brand/business-card.jpg" alt="" width="1599" height="1065" loading="eager" decoding="async" />
-    </figure>
-  </div>
-</div>
-<section class="founder founder--page">
-  <div class="tex dark" aria-hidden="true"></div>
-  <div class="shell f-wrap">
-    <p class="sec-head"><span>{tr('founder.track')}</span></p>
-    <ul class="creds creds--lg">
-      {creds.map((c) => (
-        <li>
-          <span class="when">{c.when}</span>
-          <div><p class="what">{c.what}</p><p class="detail">{c.detail}</p></div>
-        </li>
-      ))}
-    </ul>
-    <img class="f-sign" src="/brand/monogram-gold.png" alt="" width="180" height="230" aria-hidden="true" />
-  </div>
-</section>
+<div class="stage stage--page stage--navonly"><Nav /></div>
+<FounderBody level="h1" />

@@ -1,0 +1,40 @@
+---
+// The founder profile: opening split with the business-card mockup, then the record.
+// Used by pages/founder.astro (standalone) and pages/about.astro (second section).
+import { credentials, t, type Locale } from '../i18n/ui';
+interface Props { level?: 'h1' | 'h2' }
+const { level = 'h1' } = Astro.props;
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const tr = t(locale);
+const creds = credentials[locale];
+const Heading = level;
+---
+<div class="stage stage--page">
+  <div class="tex dark" aria-hidden="true"></div>
+  <div class="shell page-hero page-hero--split">
+    <div>
+      <p class="sec-head"><span>{tr('sec.about')}</span></p>
+      <Heading class="page-h1">{tr('founder.name')}</Heading>
+      <p class="f-role">{tr('founder.role')}</p>
+      <div class="page-lede">
+        <p class="f-p">{tr('founder.p1')}</p>
+        <p class="f-p">{tr('founder.p2')}</p>
+      </div>
+    </div>
+    <figure class="f-card">
+      <img src="/brand/business-card.jpg" alt="" width="1599" height="1065" loading="lazy" decoding="async" />
+    </figure>
+  </div>
+</div>
+<section class="founder founder--page">
+  <div class="tex dark" aria-hidden="true"></div>
+  <div class="shell f-wrap">
+    <p class="sec-head"><span>{tr('founder.track')}</span></p>
+    <ul class="creds creds--lg">
+      {creds.map((c) => (
+        <li><span class="when">{c.when}</span><div><p class="what">{c.what}</p><p class="detail">{c.detail}</p></div></li>
+      ))}
+    </ul>
+    <img class="f-sign" src="/brand/monogram-gold.png" alt="" width="180" height="230" aria-hidden="true" />
+  </div>
+</section>

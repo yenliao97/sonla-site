@@ -1,0 +1,29 @@
+---
+// Company first, founder second (Yen, 2026-09-09).
+import Nav from './Nav.astro';
+import FounderBody from './FounderBody.astro';
+import { t, type Locale } from '../i18n/ui';
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const tr = t(locale);
+---
+<div class="stage stage--page">
+  <div class="tex dark" aria-hidden="true"></div>
+  <Nav />
+  <div class="shell page-hero">
+    <p class="sec-head rise d2"><span>{tr('about.eyebrow')}</span></p>
+    <h1 class="page-h1 rise d3">{tr('about.h1')}</h1>
+    <div class="page-lede rise d5">
+      <p class="f-p">{tr('about.p1')}</p>
+      <p class="f-p">{tr('about.p2')}</p>
+    </div>
+  </div>
+</div>
+<section class="creed">
+  <div class="tex" aria-hidden="true"></div>
+  <div class="cols" aria-hidden="true"></div>
+  <div class="shell inner creed-grid">
+    <div><p class="sec-head"><span>{tr('about.mission.h')}</span></p><p class="creed-p">{tr('about.mission')}</p></div>
+    <div><p class="sec-head"><span>{tr('about.vision.h')}</span></p><p class="creed-p">{tr('about.vision')}</p></div>
+  </div>
+</section>
+<FounderBody level="h2" />

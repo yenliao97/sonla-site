@@ -1,7 +1,7 @@
 ---
 // One row of client marks at a shared visual height. Logos with their own
 // ground (dark or coloured) stay as small tiles; the rest sit straight on pearl.
-// Data: src/data/clients.json, produced by the logo script (see project log).
+// Data: src/data/clients.json (file, size, tile, href) — produced by the logo script.
 import clients from '../data/clients.json';
 import { t, type Locale } from '../i18n/ui';
 const locale = (Astro.currentLocale ?? 'en') as Locale;
@@ -15,7 +15,9 @@ const tr = t(locale);
       <ul class="c-row">
         {clients.map((c) => (
           <li class:list={[{ tile: c.tile }]}>
-            <img src={c.file} alt={c.name} width={c.w} height={c.h} loading="lazy" decoding="async" />
+            {c.href
+              ? <a href={c.href} target="_blank" rel="noopener" aria-label={c.name}><img src={c.file} alt={c.name} width={c.w} height={c.h} loading="lazy" decoding="async" /></a>
+              : <img src={c.file} alt={c.name} width={c.w} height={c.h} loading="lazy" decoding="async" />}
           </li>
         ))}
       </ul>

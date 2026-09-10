@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import AboutPage from '../../components/AboutPage.astro';
+import Closer from '../../components/Closer.astro';
+import Footer from '../../components/Footer.astro';
+import { t, type Locale } from '../../i18n/ui';
+const tr = t((Astro.currentLocale ?? 'en') as Locale);
+---
+<Base title={tr('meta.about.title')} description={tr('meta.about.description')}>
+  <AboutPage />
+  <Closer />
+  <Footer />
+</Base>
