@@ -318,8 +318,8 @@ html[lang="zh-Hant"] .w-card h3{font-family:"Noto Serif TC","PingFang TC",serif;
 .founder{position:relative;background:var(--ink);color:var(--pearl);overflow:hidden;
   padding-block:clamp(64px,8vw,130px)}
 .f-wrap{position:relative;z-index:1}
-.f-bg{position:absolute;left:-3%;bottom:-8%;width:clamp(320px,46%,760px);height:auto;opacity:.07;pointer-events:none}
-.f-bg--right{left:auto;bottom:auto;right:-6%;top:22%;width:clamp(320px,42%,720px)}
+.f-bg{position:absolute;left:-8%;bottom:-16%;width:clamp(640px,96%,1500px);height:auto;opacity:.09;pointer-events:none}
+.f-bg--right{left:auto;bottom:auto;right:-14%;top:6%;width:clamp(640px,82%,1400px)}
 .stage--page .shell{position:relative;z-index:2}
 .f-grid2{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,96px);align-items:start}
 @media (max-width:860px){.f-grid2{grid-template-columns:1fr}}
@@ -361,9 +361,9 @@ html[lang="zh-Hant"] .creds .what{font-family:"Noto Serif TC","PingFang TC",seri
 .creed-p{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.25rem,1.9vw,1.8rem);line-height:1.4;letter-spacing:-.01em;max-width:30ch;color:var(--ink)}
 html[lang="zh-Hant"] .creed-p{font-family:"Noto Serif TC","PingFang TC",serif;font-weight:600;letter-spacing:.02em;max-width:22ch;line-height:1.6}
 /* logos on the figures card */
-.w-bg{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:72%;height:auto;
-  opacity:.13;filter:saturate(.6);pointer-events:none;border-radius:8px}
-.w-card:has(.w-bg) .w-mark{display:none}
+.w-bg{position:absolute;right:-18%;top:52%;transform:translateY(-50%) rotate(-8deg);width:96%;height:auto;
+  opacity:.16;filter:saturate(.5);pointer-events:none}
+.w-card:has(.w-bg) .w-mark{right:5%;top:4%;width:26%;opacity:.55;color:var(--gold)}
 .w-marks{position:relative;z-index:1;display:flex;align-items:center;gap:14px}
 .w-marks img{height:40px;width:auto;border-radius:6px}
 .w-marks img[src$=".svg"]{height:22px;border-radius:0}
