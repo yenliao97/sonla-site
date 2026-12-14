@@ -399,6 +399,7 @@ export const credentials: Record<Locale, Credential[]> = {
 // issuer has a public verification page (read from the PDFs 2026-09-10).
 export type Certification = { name: string; year: string; href?: string };
 export const certifications: Certification[] = [
+  { name: 'AWS Certified AI Business Strategist', year: '2026', href: 'https://www.credly.com/badges/0b1606a2-a5aa-4310-929e-4d716f7f0392' },
   { name: 'Marketing with Canva', year: '2025' },
   { name: 'Google Tag Manager Fundamentals', year: 'to 2027' },
   { name: 'Google Analytics Certification', year: '2024' },
